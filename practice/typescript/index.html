@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mini Calculator · TypeScript | VIC Tech Session</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="js/calculator.js" defer></script>
+    <script src="js/ui.js" defer></script>
+</head>
+<body data-language="ts">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="../index.html">
+                <img src="../assets/vic-logo.png" alt="VIC" width="366" height="150">
+                <span>Tech Session / Gen 4</span>
+            </a>
+            <a class="back-link" href="../index.html">Về bài tập</a>
+        </div>
+    </header>
+    <main class="container">
+        <div class="lesson-title">
+            <p class="kicker">Exercise 02 — TypeScript</p>
+            <h1>Mini Calculator</h1>
+            <p class="lead">Chuyển logic JavaScript sang TypeScript và thử kiểm tra kiểu trước khi chạy.</p>
+        </div>
+        <div class="workspace">
+            <section class="calculator" aria-labelledby="calculator-title">
+                <h2 id="calculator-title">Máy tính</h2>
+                <form id="calculator" autocomplete="off">
+                    <div class="inputs">
+                        <div class="field">
+                            <label for="number-a">Số thứ nhất</label>
+                            <input id="number-a" type="text" inputmode="decimal" placeholder="Ví dụ: 10">
+                        </div>
+                        <div class="field">
+                            <label for="number-b">Số thứ hai</label>
+                            <input id="number-b" type="text" inputmode="decimal" placeholder="Ví dụ: 20">
+                        </div>
+                    </div>
+
+                    <div class="keys" role="group" aria-label="Phép tính">
+                        <button type="submit" value="+" aria-label="Cộng">+</button>
+                        <button type="submit" value="-" aria-label="Trừ">−</button>
+                        <button type="submit" value="*" aria-label="Nhân">×</button>
+                        <button type="submit" value="/" aria-label="Chia">÷</button>
+                    </div>
+
+                    <div class="display">
+                        <label for="result">Kết quả</label>
+                        <output id="result" for="number-a number-b">—</output>
+                    </div>
+                    <p id="error" class="error" role="alert"></p>
+                    <button type="reset" class="reset" aria-label="Reset, xóa dữ liệu đã nhập">Reset</button>
+                </form>
+            </section>
+
+            <section class="guide" aria-labelledby="guide-title">
+                <h2 id="guide-title">Hướng dẫn thực hành</h2>
+                <p>Mở <code>src/calculator.ts</code> trong VS Code hoặc IDE. Sửa file này và giữ nguyên giao diện đã chuẩn bị.</p>
+                <ol>
+                    <li><strong>Typed Variables.</strong> Bổ sung kiểu cho biến khi cần và quan sát kiểu TypeScript tự suy luận từ <code>Number()</code>.</li>
+                    <li><strong>Typed Functions.</strong> Bổ sung kiểu tham số và kiểu trả về cho sáu hàm. Tái sử dụng logic JavaScript đã làm.</li>
+                    <li><strong>Union Type.</strong> Khai báo type alias <code>Operator</code> bằng Union Type gồm bốn chuỗi toán tử (gợi ý: dùng <code>|</code> giữa các giá trị).</li>
+                    <li><strong>Calculator Controller.</strong> Khai báo <code>calculate</code> nhận hai chuỗi và một <code>Operator</code>, rồi trả về kết quả dạng số.</li>
+                    <li><strong>Error Handling.</strong> Kiểm tra ô trống, giá trị không hữu hạn và phép chia cho 0. Dùng <code>throw new Error(...)</code> để đưa thông báo lên UI.</li>
+                    <li><strong>Type Checking.</strong> Thử các lời gọi trong mục bên dưới, chạy <code>npm run typecheck</code> rồi sửa hoặc xóa các dòng sai kiểu.</li>
+                    <li><strong>Compilation.</strong> Chạy <code>npm run build</code>, so sánh <code>src/calculator.ts</code> với <code>js/calculator.js</code>, rồi tải lại trang và thử máy tính.</li>
+                </ol>
+                <p><strong>Kiến thức.</strong> Type annotation, type inference, type alias, union, kiểu tham số và kiểu trả về.</p>
+                <p><strong>Gợi ý.</strong> Tái sử dụng logic từ bài JavaScript. Bật <code>strict</code> theo cấu hình đã cho và dùng kiểu cụ thể cho tham số thay cho <code>any</code>.</p>
+                <details>
+                    <summary>Thử một lỗi kiểu</summary>
+                    <p>Sau khi khai báo kiểu cho <code>add</code>, thêm các dòng sau vào cuối file nguồn và chạy <code>npm run typecheck</code>.</p>
+                    <pre><code>add(10, 20);
+add(10, "20");
+add("10", "20");</code></pre>
+                    <p>Hai dòng truyền chuỗi sẽ báo lỗi kiểu. Sau khi sửa hoặc xóa chúng, thử chạy ca chia cho 0 trên giao diện để quan sát lỗi lúc chạy.</p>
+                </details>
+                <details>
+                    <summary>10 ca kiểm thử</summary>
+                    <p>Nhập A và B rồi bấm phép tính tương ứng. Dùng dấu chấm cho số thập phân. Sau khi thử lỗi, nhập lại dữ liệu hợp lệ để kiểm tra thông báo đã được xóa.</p>
+                    <table class="test-cases">
+                        <thead>
+                            <tr><th scope="col">A</th><th scope="col">B</th><th scope="col">Phép tính</th><th scope="col">Kết quả</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>10</td><td>20</td><td>+</td><td>30</td></tr>
+                            <tr><td>20</td><td>10</td><td>−</td><td>10</td></tr>
+                            <tr><td>5</td><td>4</td><td>×</td><td>20</td></tr>
+                            <tr><td>20</td><td>4</td><td>÷</td><td>5</td></tr>
+                            <tr><td>10</td><td>0</td><td>÷</td><td>Lỗi chia cho 0</td></tr>
+                            <tr><td>-5</td><td>10</td><td>+</td><td>5</td></tr>
+                            <tr><td>2.5</td><td>4</td><td>×</td><td>10</td></tr>
+                            <tr><td>0</td><td>0</td><td>+</td><td>0</td></tr>
+                            <tr><td>Trống</td><td>10</td><td>+</td><td>Lỗi ô trống</td></tr>
+                            <tr><td>abc</td><td>10</td><td>+</td><td>Lỗi dữ liệu</td></tr>
+                        </tbody>
+                    </table>
+                </details>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

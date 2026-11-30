@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mini Calculator · JavaScript | VIC Tech Session</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="js/calculator.js" defer></script>
+    <script src="js/ui.js" defer></script>
+</head>
+<body data-language="js">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="../index.html">
+                <img src="../assets/vic-logo.png" alt="VIC" width="366" height="150">
+                <span>Tech Session / Gen 4</span>
+            </a>
+            <a class="back-link" href="../index.html">Về bài tập</a>
+        </div>
+    </header>
+    <main class="container">
+        <div class="lesson-title">
+            <p class="kicker">Exercise 01 — JavaScript</p>
+            <h1>Mini Calculator</h1>
+            <p class="lead">Viết logic tính toán và kiểm tra đầu vào cho giao diện đã chuẩn bị.</p>
+        </div>
+        <div class="workspace">
+            <section class="calculator" aria-labelledby="calculator-title">
+                <h2 id="calculator-title">Máy tính</h2>
+                <form id="calculator" autocomplete="off">
+                    <div class="inputs">
+                        <div class="field">
+                            <label for="number-a">Số thứ nhất</label>
+                            <input id="number-a" type="text" inputmode="decimal" placeholder="Ví dụ: 10">
+                        </div>
+                        <div class="field">
+                            <label for="number-b">Số thứ hai</label>
+                            <input id="number-b" type="text" inputmode="decimal" placeholder="Ví dụ: 20">
+                        </div>
+                    </div>
+
+                    <div class="keys" role="group" aria-label="Phép tính">
+                        <button type="submit" value="+" aria-label="Cộng">+</button>
+                        <button type="submit" value="-" aria-label="Trừ">−</button>
+                        <button type="submit" value="*" aria-label="Nhân">×</button>
+                        <button type="submit" value="/" aria-label="Chia">÷</button>
+                    </div>
+
+                    <div class="display">
+                        <label for="result">Kết quả</label>
+                        <output id="result" for="number-a number-b">—</output>
+                    </div>
+                    <p id="error" class="error" role="alert"></p>
+                    <button type="reset" class="reset" aria-label="Reset, xóa dữ liệu đã nhập">Reset</button>
+                </form>
+            </section>
+
+            <section class="guide" aria-labelledby="guide-title">
+                <h2 id="guide-title">Hướng dẫn thực hành</h2>
+                <p>Mở <code>js/calculator.js</code> trong VS Code hoặc IDE. Sửa file này và giữ nguyên giao diện đã chuẩn bị.</p>
+                <ol>
+                    <li><strong>Addition.</strong> Viết <code>add(a, b)</code> để trả về tổng.</li>
+                    <li><strong>Subtraction.</strong> Viết <code>subtract(a, b)</code> để trả về hiệu.</li>
+                    <li><strong>Multiplication.</strong> Viết <code>multiply(a, b)</code> để trả về tích.</li>
+                    <li><strong>Division.</strong> Viết <code>divide(a, b)</code> để trả về thương và báo lỗi khi số thứ hai bằng 0.</li>
+                    <li><strong>Input Validation.</strong> Trong <code>validateInput(a, b)</code>, kiểm tra ô trống (kể cả chỉ có khoảng trắng), dùng <code>Number()</code> để chuyển kiểu rồi kiểm tra bằng <code>Number.isFinite()</code>. Trả về cặp số theo thứ tự A, B.</li>
+                    <li><strong>Calculator Controller.</strong> Trong <code>calculate(a, b, operator)</code>, gọi hàm kiểm tra đầu vào rồi chọn phép tính bằng <code>if/else</code> hoặc <code>switch</code>. Dùng <code>console.log()</code> để kiểm tra đầu vào và kết quả khi cần.</li>
+                </ol>
+                <p><strong>Kiến thức.</strong> Toán tử, hàm, chuyển kiểu, điều kiện và ngoại lệ.</p>
+                <p><strong>Gợi ý.</strong> Viết từng hàm số học với tham số kiểu số. Gọi thử hàm ở Console của trình duyệt hoặc nối qua <code>calculate</code> để thử bằng các nút.</p>
+                <details>
+                    <summary>10 ca kiểm thử</summary>
+                    <p>Nhập A và B rồi bấm phép tính tương ứng. Dùng dấu chấm cho số thập phân. Sau khi thử lỗi, nhập lại dữ liệu hợp lệ để kiểm tra thông báo đã được xóa.</p>
+                    <table class="test-cases">
+                        <thead>
+                            <tr><th scope="col">A</th><th scope="col">B</th><th scope="col">Phép tính</th><th scope="col">Kết quả</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>10</td><td>20</td><td>+</td><td>30</td></tr>
+                            <tr><td>20</td><td>10</td><td>−</td><td>10</td></tr>
+                            <tr><td>5</td><td>4</td><td>×</td><td>20</td></tr>
+                            <tr><td>20</td><td>4</td><td>÷</td><td>5</td></tr>
+                            <tr><td>10</td><td>0</td><td>÷</td><td>Lỗi chia cho 0</td></tr>
+                            <tr><td>-5</td><td>10</td><td>+</td><td>5</td></tr>
+                            <tr><td>2.5</td><td>4</td><td>×</td><td>10</td></tr>
+                            <tr><td>0</td><td>0</td><td>+</td><td>0</td></tr>
+                            <tr><td>Trống</td><td>10</td><td>+</td><td>Lỗi ô trống</td></tr>
+                            <tr><td>abc</td><td>10</td><td>+</td><td>Lỗi dữ liệu</td></tr>
+                        </tbody>
+                    </table>
+                </details>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

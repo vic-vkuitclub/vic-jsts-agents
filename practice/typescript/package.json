@@ -1,0 +1,11 @@
+{
+  "name": "vic-mini-calculator-typescript",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}
