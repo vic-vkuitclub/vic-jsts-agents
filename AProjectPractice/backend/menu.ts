@@ -9,10 +9,40 @@ export const menu: readonly Drink[] = [
   { id: 'cocoa-frost', name: 'Ca cao đá xay', category: 'da-xay', price: 42000 },
 ];
 
-export function findMenu(query = '', category = '') {
-  const keyword = query.trim().toLocaleLowerCase('vi');
-  return menu.filter((drink) =>
-    (!category || drink.category === category) &&
-    drink.name.toLocaleLowerCase('vi').includes(keyword)
-  );
+function normalizeSpaces(value: string): string {
+  return value.trim().replace(/\s+/g, ' ').toLocaleLowerCase('vi');
+}
+
+function stripVietnameseAccents(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .replace(/đ/g, 'd');
+}
+
+/**
+ * Filter the shared menu by search keyword and optional category.
+ * Unaccented queries match accent-insensitively, while accented queries match exact Vietnamese diacritics.
+ */
+export function findMenu(query = '', category = ''): Drink[] {
+  const normalizedCategory = category.trim().toLocaleLowerCase('vi');
+  const activeCategory = normalizedCategory === 'all' ? '' : normalizedCategory;
+
+  const rawKeyword = normalizeSpaces(query);
+  const plainKeyword = stripVietnameseAccents(rawKeyword);
+  const isAccentInsensitive = rawKeyword === plainKeyword;
+
+  return menu.filter((drink) => {
+    if (activeCategory && drink.category !== activeCategory) {
+      return false;
+    }
+    if (!rawKeyword) {
+      return true;
+    }
+    const lowerName = normalizeSpaces(drink.name);
+    if (isAccentInsensitive) {
+      return stripVietnameseAccents(lowerName).includes(plainKeyword);
+    }
+    return lowerName.includes(rawKeyword);
+  });
 }
