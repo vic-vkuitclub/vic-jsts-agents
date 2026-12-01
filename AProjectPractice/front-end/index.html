@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VIC Mini Drinks — Xem thực đơn đồ uống, tìm kiếm, lọc theo nhóm và thêm vào giỏ hàng.">
+  <title>VIC Mini Drinks — Thực đơn đồ uống</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/lucian-tokens.css">
+  <link rel="stylesheet" href="./css/lucian-components.css">
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#thuc-don">Chuyển thẳng tới thực đơn</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#dau-trang" aria-label="VIC Mini Drinks — Trang chủ">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 8h1a4 4 0 0 1 0 8h-1"></path>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+            <line x1="6" y1="2" x2="6" y2="4"></line>
+            <line x1="10" y1="2" x2="10" y2="4"></line>
+            <line x1="14" y1="2" x2="14" y2="4"></line>
+          </svg>
+        </span>
+        <span class="brand-text">VIC Mini Drinks</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Điều hướng chính">
+        <a class="nav-link" href="#thuc-don">Thực đơn</a>
+        <div id="theme-toggle-slot"></div>
+        <div class="cart-pill" title="Số lượt món đã gửi sang addToCart(itemId)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8" cy="21" r="1"></circle>
+            <circle cx="19" cy="21" r="1"></circle>
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+          </svg>
+          <span class="cart-pill-label">Giỏ hàng</span>
+          <span class="cart-pill-count" id="cart-counter-badge" aria-live="polite">0</span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="dau-trang">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Đồ uống pha mới cho mỗi buổi sinh hoạt VIC</h1>
+          <p class="hero-lead">
+            Chọn nhanh từ trà trái cây, cà phê phin đến đá xay mát lạnh. Tìm món theo tên, lọc theo nhóm rồi thêm vào giỏ chỉ với một chạm.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#thuc-don">Xem thực đơn</a>
+            <div class="quick-links" role="group" aria-label="Chọn nhanh nhóm đồ uống">
+              <button class="btn btn-ghost" type="button" data-quick-category="tra">Trà</button>
+              <button class="btn btn-ghost" type="button" data-quick-category="ca-phe">Cà phê</button>
+              <button class="btn btn-ghost" type="button" data-quick-category="da-xay">Đá xay</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <svg class="hero-illustration" viewBox="0 0 420 280" width="420" height="280" focusable="false">
+            <rect x="0" y="0" width="420" height="280" rx="24" fill="#064E3B"/>
+            <circle cx="356" cy="54" r="68" fill="#059669" opacity="0.38"/>
+            <circle cx="64" cy="236" r="56" fill="#EA580C" opacity="0.22"/>
+
+            <g transform="translate(32 48)">
+              <rect width="106" height="176" rx="18" fill="#FFF7ED"/>
+              <line x1="62" y1="22" x2="54" y2="62" stroke="#0B2E22" stroke-width="4" stroke-linecap="round"/>
+              <path d="M26 62 L80 62 L73 128 C72.5 132 69.5 135 65 135 L41 135 C36.5 135 33.5 132 33 128 Z" fill="#EA580C"/>
+              <circle cx="44" cy="84" r="9" fill="#FED7AA"/>
+              <circle cx="62" cy="100" r="8" fill="#FDBA74"/>
+              <rect x="22" y="58" width="62" height="6" rx="3" fill="#FFFFFF"/>
+              <text x="53" y="158" text-anchor="middle" fill="#9A3412" font-size="12" font-weight="700" font-family="Be Vietnam Pro, sans-serif">Trà đào</text>
+            </g>
+
+            <g transform="translate(157 28)">
+              <rect width="106" height="196" rx="18" fill="#FFFFFF"/>
+              <line x1="60" y1="26" x2="53" y2="68" stroke="#0B2E22" stroke-width="4" stroke-linecap="round"/>
+              <path d="M26 68 L80 68 L73 142 C72.5 146 69.5 149 65 149 L41 149 C36.5 149 33.5 146 33 142 Z" fill="#78350F"/>
+              <path d="M31 114 L75 114 L73 142 C72.5 146 69.5 149 65 149 L41 149 C36.5 149 33.5 146 33 142 Z" fill="#E7D3BD"/>
+              <rect x="38" y="80" width="12" height="12" rx="3" fill="#F5EFEA" opacity="0.7" transform="rotate(-12 44 86)"/>
+              <rect x="55" y="92" width="11" height="11" rx="3" fill="#F5EFEA" opacity="0.6" transform="rotate(14 60 97)"/>
+              <rect x="22" y="64" width="62" height="6" rx="3" fill="#ECFDF5"/>
+              <text x="53" y="176" text-anchor="middle" fill="#0B2E22" font-size="12" font-weight="700" font-family="Be Vietnam Pro, sans-serif">Cà phê sữa</text>
+            </g>
+
+            <g transform="translate(282 54)">
+              <rect width="106" height="170" rx="18" fill="#ECFDF5"/>
+              <line x1="61" y1="18" x2="54" y2="58" stroke="#0B2E22" stroke-width="4" stroke-linecap="round"/>
+              <path d="M31 60 C31 44 43 36 53 36 C63 36 75 44 75 60 Z" fill="#FFFFFF"/>
+              <path d="M26 60 L80 60 L73 122 C72.5 126 69.5 129 65 129 L41 129 C36.5 129 33.5 126 33 122 Z" fill="#059669"/>
+              <rect x="22" y="56" width="62" height="6" rx="3" fill="#FFFFFF"/>
+              <text x="53" y="152" text-anchor="middle" fill="#065F46" font-size="12" font-weight="700" font-family="Be Vietnam Pro, sans-serif">Matcha đá xay</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="thuc-don" aria-labelledby="menu-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="menu-heading">Thực đơn hôm nay</h2>
+            <p class="results-summary" id="results-summary" role="status" aria-live="polite">
+              Đang tải danh sách đồ uống…
+            </p>
+          </div>
+        </div>
+
+        <div class="controls-bar" role="region" aria-label="Tìm kiếm và lọc thực đơn">
+          <form class="search-form" id="menu-search-form" role="search">
+            <label class="search-label" for="menu-search-input">Tìm đồ uống theo tên</label>
+            <div class="search-field">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+              </span>
+              <input
+                id="menu-search-input"
+                name="q"
+                type="search"
+                autocomplete="off"
+                placeholder="Tìm món, vd: Trà đào…"
+              >
+              <button
+                class="search-clear"
+                id="clear-search-btn"
+                type="button"
+                aria-label="Xóa từ khóa tìm kiếm"
+                hidden
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6 6 18"></path>
+                  <path d="m6 6 12 12"></path>
+                </svg>
+              </button>
+            </div>
+          </form>
+
+          <div class="filter-wrap">
+            <span class="filter-label">Nhóm đồ uống</span>
+            <div id="category-filter-group"></div>
+          </div>
+        </div>
+
+        <div id="menu-region" class="menu-region" role="tabpanel" aria-busy="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-dock"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">VIC Mini Drinks — Team 1 Frontend (Trang chủ &amp; Thực đơn). Giá hiển thị bằng VNĐ.</p>
+
+      <details class="qa-panel">
+        <summary>Công cụ kiểm thử QA (Team 1)</summary>
+        <div class="qa-body">
+          <dl class="qa-meta">
+            <div>
+              <dt>Nguồn dữ liệu:</dt>
+              <dd id="qa-source">Đang kiểm tra…</dd>
+            </div>
+            <div>
+              <dt>Request gần nhất:</dt>
+              <dd><code id="qa-request-url">/api/menu</code></dd>
+            </div>
+          </dl>
+
+          <div class="qa-toggles">
+            <label class="qa-check">
+              <input type="checkbox" id="qa-simulate-error">
+              <span>Giả lập lỗi API để kiểm thử trạng thái lỗi &amp; nút Thử lại</span>
+            </label>
+            <label class="qa-check">
+              <input type="checkbox" id="qa-strict-api">
+              <span>Tắt dữ liệu fallback (bắt buộc gọi backend thật)</span>
+            </label>
+          </div>
+
+          <div class="qa-log-head">
+            <span>Nhật ký gọi <code>addToCart(itemId)</code></span>
+            <button class="btn-link" type="button" id="qa-reset-cart-log">Xóa nhật ký</button>
+          </div>
+          <ul class="qa-log-list" id="qa-cart-log"></ul>
+        </div>
+      </details>
+    </div>
+  </footer>
+</body>
+</html>

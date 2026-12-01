@@ -36,7 +36,10 @@ function multiply(a, b) {
  * Gợi ý: kiểm tra mẫu số trước. divide(10, 0) phải báo lỗi bằng Error.
  */
 function divide(a, b) {
-    return( a / b );
+    if (b === 0) {
+        throw new Error("Không thể chia cho 0.");
+    }
+    return a / b;
 }
 
 /**
@@ -47,7 +50,18 @@ function divide(a, b) {
  * hoặc giá trị không hữu hạn. Thử validateInput("abc", "10").
  */
 function validateInput(a, b) {
-    throw new Error("Chưa triển khai validateInput().");
+    // Kiểm tra ô trống trước vì Number("") trả về 0.
+    if (a.trim() === "" || b.trim() === "") {
+        throw new Error("Hãy nhập đủ hai số.");
+    }
+
+    const first = Number(a);
+    const second = Number(b);
+    if (!Number.isFinite(first) || !Number.isFinite(second)) {
+        throw new Error("Hãy nhập hai số hợp lệ và hữu hạn.");
+    }
+
+    return [first, second];
 }
 
 /**
@@ -58,5 +72,14 @@ function validateInput(a, b) {
  * Ném Error cho toán tử lạ. Dùng console.log() để quan sát dữ liệu khi gỡ lỗi.
  */
 function calculate(a, b, operator) {
-    throw new Error("Chưa triển khai calculate(). Hãy mở file Calculator và hoàn thành các TODO.");
+    // UI gửi chuỗi thô. Các hàm số học chỉ nhận giá trị đã chuyển đổi.
+    const [first, second] = validateInput(a, b);
+
+    switch (operator) {
+        case "+": return add(first, second);
+        case "-": return subtract(first, second);
+        case "*": return multiply(first, second);
+        case "/": return divide(first, second);
+        default: throw new Error("Toán tử không hợp lệ.");
+    }
 }
