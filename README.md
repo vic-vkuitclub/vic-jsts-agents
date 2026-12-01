@@ -1,4 +1,4 @@
-# VIC Tech Session — JavaScript & TypeScript
+# VIC Tech Session — JavaScript, TypeScript & AI Agent
 
 Website trình chiếu 3 trang, không cần backend, không cần internet khi đã tải đầy đủ folder.
 
@@ -15,8 +15,9 @@ Website trình chiếu 3 trang, không cần backend, không cần internet khi 
 ## Cấu trúc
 - `index.html`: JavaScript
 - `typescript.html`: TypeScript
-- `agent.html`: trang giữ chỗ
+- `agent.html`: Quy trình làm việc với AI Agent
 - `css/style.css`: giao diện dùng chung
+- `css/agent.css`: các thành phần riêng của bài AI Agent
 - `src/app.ts`: logic TypeScript (mã nguồn)
 - `js/app.js`: mã JavaScript đã biên dịch, sử dụng trực tiếp
 - `vendor/`: TypeScript compiler và khai báo kiểu offline (giấy phép kèm theo)
@@ -24,7 +25,11 @@ Website trình chiếu 3 trang, không cần backend, không cần internet khi 
 - `tsconfig.json`: cấu hình biên dịch
 
 ## Chỉnh sửa
-Các phần nội dung nằm trực tiếp trong từng HTML. Có thể thay nội dung, thêm section theo cấu trúc hiện có. Sửa logic ở `src/app.ts`, sau đó chạy `tsc -p tsconfig.json` (cần TypeScript cài sẵn). Có thể dùng `npx -p typescript tsc -p tsconfig.json` nếu có mạng. Không cần biên dịch lại khi chỉ sửa HTML/CSS.
+Các phần nội dung nằm trực tiếp trong từng HTML. Có thể thay nội dung, thêm section theo cấu trúc hiện có. Khi sửa `src/app.ts`, chạy `tsc -p tsconfig.json` (cần TypeScript cài sẵn). Có thể dùng `npx -p typescript tsc -p tsconfig.json` nếu có mạng. Không cần biên dịch lại khi chỉ sửa HTML/CSS.
 
 ## Gợi ý trình bày 30 phút
-Không cần trình bày hết các mục. JS: khái niệm, vai trò, console, let/const, dynamic typing, function, array/object. TS: khái niệm, type annotation, function, interface, Todo data. Chọn 1 bài tập để thực hành. Các mục còn lại là demo bổ sung/tài liệu tự học. Trang Agent chưa có giáo án.
+Không cần trình bày hết các mục. Với JS, ưu tiên khái niệm, console, `let`/`const`, kiểu động, hàm, mảng và object. Với TS, ưu tiên khai báo kiểu, hàm, interface và dữ liệu Todo. Chọn một bài tập để thực hành. Các mục còn lại dùng làm demo bổ sung hoặc tài liệu tự học.
+
+## Quy trình làm việc với AI Agent
+
+Mở `agent.html` và nhấn **M** để xem 5 slide. Bài mở đầu bằng khái niệm AI Agent, sau đó đi qua cây thư mục mẫu, `MY-TASK.md`, cách Dev giao việc và duyệt kế hoạch, cách làm từng phase và xử lý feedback, rồi bàn giao qua Git và Pull Request.
