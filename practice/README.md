@@ -2,6 +2,8 @@
 
 Bài thực hành cá nhân trong 15–20 phút của VIC Tech Session. Viết máy tính bằng JavaScript trước, sau đó chuyển cùng logic sang TypeScript để thực hành kiểu tham số, kiểu trả về, suy luận kiểu, type alias, union và biên dịch.
 
+**Giữ bài JavaScript đã làm.** Khi sang TypeScript, sao chép phần logic của sáu hàm vào các TODO tương ứng trong `typescript/src/calculator.ts`, rồi bổ sung kiểu. Mỗi giai đoạn có trang để thử riêng.
+
 ## Cấu trúc
 
 ```text
@@ -41,6 +43,11 @@ Từ thư mục chứa README này, chạy:
 ```sh
 cd typescript
 npm install
+```
+
+Sau khi sửa `src/calculator.ts`, chạy trong cùng thư mục:
+
+```sh
 npm run typecheck
 npm run build
 ```
@@ -48,7 +55,7 @@ npm run build
 - Chỉnh sửa **`typescript/src/calculator.ts`**. Sao chép logic đã làm ở JS, khai báo kiểu cho các tham số và giá trị trả về, để TypeScript suy luận kiểu biến khi đã rõ từ biểu thức. Định nghĩa type alias `Operator` bằng union của bốn toán tử.
 - Giữ `strict: true` và dùng kiểu cụ thể thay cho `any`. Bản khởi đầu cố ý để tham số chưa có kiểu. `npm run typecheck` và `npm run build` sẽ báo lỗi cho tới khi bổ sung kiểu. Nếu build lỗi, `noEmitOnError` giữ nguyên file JS trước đó.
 - Thử tạm `add(10, 20)`, `add(10, "20")` và `add("10", "20")` sau khi khai báo kiểu hàm. Chạy `npm run typecheck` và sửa hoặc xóa hai lời gọi sai kiểu.
-- Chạy `npm run build`, so sánh `src/calculator.ts` với `js/calculator.js`, tải lại trang và kiểm tra kết quả. Thử chia cho 0 để quan sát một lỗi chỉ xuất hiện lúc chạy.
+- Khi build thành công, compiler ghi vào `typescript/js/calculator.js`. Tải lại `typescript/index.html` để thử máy tính. Bài JavaScript ở `javascript/js/calculator.js` vẫn mở và chạy riêng. Thử chia cho 0 để quan sát một lỗi chỉ xuất hiện lúc chạy.
 
 Chỉ sửa hai file bài làm ở trên. Giữ nguyên `ui.js`, HTML, CSS, cấu hình strict và file JavaScript do compiler sinh ra.
 

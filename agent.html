@@ -1,1 +1,155 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Agent | VIC Tech Session</title><link rel="stylesheet" href="css/style.css"><script src="js/app.js" defer></script></head><body data-page="agent"><header class="topbar"><a href="index.html" class="brand"><img src="assets/vic-logo.png" alt="VIC"><span>TECH SESSION / GEN 4</span></a><nav aria-label="Chủ đề"><a href="index.html" >01 JavaScript</a><a href="typescript.html" >02 TypeScript</a><a href="agent.html" aria-current="page">03 AI Agent</a><a class="practice-link" href="practice/index.html" target="_blank" rel="noopener" aria-label="Bài tập JS/TS (mở tab mới)">Bài tập JS/TS</a></nav><div class="tools"><button class="icon-btn" id="theme" title="Đổi sáng tối" aria-label="Đổi sáng tối">◐</button><button class="icon-btn" id="fullscreen" title="Toàn màn hình (F)" aria-label="Toàn màn hình">⛶</button></div></header><div class="progress"><span></span></div><main class="deck"><section class="slide" data-title="AI Agent"><div class="slide-inner hero-grid"><div><p class="eyebrow">VIC / Tech Session · 03</p><span class="tag">03 / Coming next</span><h1>AI Agent</h1><p class="lead">Phần nội dung sẽ được bổ sung sau khi thống nhất giáo án.</p><button class="btn primary" onclick="document.getElementById('next').click()">Bắt đầu →</button></div><div class="hero-mark"><div class="language-tile agent">AI</div></div></div></section><section class="slide " data-title="Nội dung đang được chuẩn bị"><div class="slide-inner"><p class="eyebrow">Chưa triển khai</p><h2>Nội dung đang được chuẩn bị</h2><p class="lead">Trang giữ chỗ trong cấu trúc website, chưa triển khai nội dung Agent.</p><div class="panel"><h3>Chờ thống nhất nội dung</h3><p>Trang sẽ được cập nhật trong giai đoạn tiếp theo. Hai bài JavaScript và TypeScript đã được tách riêng để có thể phát triển độc lập.</p><a class="btn primary" href="index.html">← Quay về JavaScript</a></div></div></section></main><footer class="bottom"><div class="bottom-left"><button class="btn" id="outline-open">☰ Mục lục</button><span id="page-index" class="page-index"></span><span id="slide-name" class="slide-name"></span></div><div class="bottom-right"><span class="hint">← → / ↑ ↓ · F toàn màn hình</span><button class="btn" id="prev" aria-label="Phần trước">← <span class="hint">Trước</span></button><button class="btn primary" id="next" aria-label="Phần tiếp">Tiếp →</button></div></footer><dialog id="outline"><div class="dialog-head"><h2>Mục lục · AI Agent</h2><button class="btn" id="outline-close">Đóng ×</button></div><div class="outline-list"></div></dialog></body></html>
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quy trình làm việc với AI Agent | VIC Tech Session</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/agent.css"><script src="js/app.js" defer></script></head><body data-page="agent"><header class="topbar"><a href="index.html" class="brand"><img src="assets/vic-logo.png" alt="VIC"><span>TECH SESSION / GEN 4</span></a><nav aria-label="Chủ đề"><a href="index.html" >01 JavaScript</a><a href="typescript.html" >02 TypeScript</a><a href="agent.html" aria-current="page">03 AI Agent</a><a class="practice-link" href="practice/index.html" target="_blank" rel="noopener" aria-label="Bài tập JS/TS (mở tab mới)">Bài tập JS/TS</a></nav><div class="tools"><button class="icon-btn" id="theme" title="Đổi sáng tối" aria-label="Đổi sáng tối">◐</button><button class="icon-btn" id="fullscreen" title="Toàn màn hình (F)" aria-label="Toàn màn hình">⛶</button></div></header><div class="progress"><span></span></div><main class="deck">
+  <section class="slide compact" id="agent-intro" data-title="AI Agent là gì?">
+    <div class="slide-inner">
+      <h1>AI Agent là gì?</h1>
+      <p class="lead">AI Agent là hệ thống AI nhận một mục tiêu, dùng công cụ được cấp quyền và thực hiện công việc qua nhiều bước.</p>
+
+      <div class="compare">
+        <article class="panel">
+          <h3>Dev giao việc</h3>
+          <p>Ví dụ “Thêm chức năng tìm kiếm thành viên”. Dev viết yêu cầu, duyệt kế hoạch và tự kiểm tra kết quả.</p>
+        </article>
+        <article class="panel">
+          <h3>Coding Agent thực hiện</h3>
+          <p>Đọc tài liệu và code trong project, lên kế hoạch, rồi sửa code và chạy test trong phạm vi Dev đã duyệt.</p>
+        </article>
+      </div>
+
+      <ol class="agent-flow" aria-label="Từ yêu cầu đến kết quả">
+        <li>Dev giao mục tiêu</li>
+        <li>AI đọc project và lên plan</li>
+        <li>Dev duyệt</li>
+        <li>AI triển khai</li>
+        <li>Dev kiểm thử</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide compact" id="agent-01" data-title="Tổ chức project">
+    <div class="slide-inner">
+      <h2>Quy trình làm việc với AI Agent</h2>
+      <p class="lead">Dev tự viết yêu cầu và duyệt kế hoạch. AI triển khai theo phase, Dev kiểm thử và bàn giao.</p>
+
+      <div class="compare">
+        <article class="panel">
+          <h3>Cấu trúc project mẫu</h3>
+          <pre class="agent-code">project/
+├── README.md
+├── AGENTS.md
+├── PROJECT-CONTEXT.md
+├── MY-TASK.md
+├── src/
+└── reports/
+    └── TASK-001.md</pre>
+        </article>
+
+        <article class="panel">
+          <h3>Đọc và ghi ở đâu?</h3>
+          <dl class="agent-files">
+            <dt><code>README.md</code></dt>
+            <dd>Cách cài, chạy và kiểm thử project.</dd>
+            <dt><code>AGENTS.md</code></dt>
+            <dd>Quy tắc làm việc và giới hạn dành cho AI.</dd>
+            <dt><code>PROJECT-CONTEXT.md</code></dt>
+            <dd>Cấu trúc, công nghệ và các module của project.</dd>
+            <dt><code>MY-TASK.md</code></dt>
+            <dd>Yêu cầu Dev tự viết, kế hoạch, phase và feedback.</dd>
+            <dt><code>reports/</code></dt>
+            <dd>Mỗi task hoàn thành có một báo cáo tổng.</dd>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide compact" id="agent-02" data-title="Dev viết yêu cầu, AI lên plan">
+    <div class="slide-inner">
+      <h2>Dev viết yêu cầu, AI lên plan</h2>
+      <p class="lead">Khi nhận việc, Dev thêm một mục mới vào <code>MY-TASK.md</code> và tự điền theo mẫu.</p>
+
+      <div class="compare">
+        <article class="panel">
+          <h3>Mẫu cho mỗi việc trong <code>MY-TASK.md</code></h3>
+          <pre class="agent-code">## TASK-001 — Tên việc
+- Mục tiêu
+- Yêu cầu
+- Phạm vi được sửa
+- Kết quả cần đạt
+- Bàn giao</pre>
+        </article>
+
+        <article class="panel">
+          <h3>Giao AI chuẩn bị kế hoạch</h3>
+          <ol class="bullets">
+            <li>Đọc và làm theo các file Markdown của project, rồi đối chiếu yêu cầu với source liên quan.</li>
+            <li>Đề xuất ý tưởng, lộ trình, các phase, prompt cho từng phase và cách kiểm thử.</li>
+            <li>Hỏi Dev nếu yêu cầu chưa rõ hoặc cần mở rộng phạm vi. <strong>Chờ Dev duyệt plan trước khi sửa code.</strong></li>
+          </ol>
+        </article>
+      </div>
+
+      <div class="callout"><strong>Viết tiêu chí kiểm thử được.</strong> Ví dụ “Tìm theo tên, bỏ qua hoa thường. Xóa từ khóa thì hiện lại toàn bộ danh sách.”</div>
+    </div>
+  </section>
+
+  <section class="slide compact" id="agent-03" data-title="Làm từng phase và xử lý feedback">
+    <div class="slide-inner">
+      <h2>Làm từng phase và xử lý feedback</h2>
+      <p class="lead">Sau khi Dev duyệt plan, tạo branch riêng. AI đọc lại các file và prompt đã chuẩn bị rồi thực hiện phase hiện tại.</p>
+
+      <ol class="agent-flow" aria-label="Quy trình cho mỗi phase">
+        <li>AI triển khai</li>
+        <li>AI báo cáo và hướng dẫn test</li>
+        <li>Dev tự test</li>
+        <li>Dev xác nhận phase</li>
+      </ol>
+
+      <div class="compare">
+        <article class="panel">
+          <h3>Sau mỗi phase</h3>
+          <p>AI ghi đã làm gì, file đã đổi, cách test, kết quả đã kiểm tra và mục còn chưa kiểm tra.</p>
+          <p><strong>Dev tự chạy lại các ca quan trọng</strong> và gửi feedback cụ thể để AI sửa.</p>
+        </article>
+        <article class="panel">
+          <h3>Khi có feedback</h3>
+          <p>Ít feedback thì AI sửa ngay trong phase. Nếu nhiều, yêu cầu AI thêm <strong>một task sửa ngay sau task hiện tại</strong> trong <code>MY-TASK.md</code> và ghi các điểm cần xử lý.</p>
+          <p>Dev kiểm thử lại sau khi sửa. Đóng hết feedback rồi mới sang chức năng khác.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide compact" id="agent-04" data-title="Báo cáo tổng, commit và PR">
+    <div class="slide-inner">
+      <h2>Báo cáo tổng, commit và PR</h2>
+      <p class="lead">Khi chức năng đã qua kiểm thử, tổng hợp những gì đã làm trước khi đưa code lên Git.</p>
+
+      <div class="compare">
+        <article class="panel">
+          <h3>AI chuẩn bị bàn giao</h3>
+          <ul class="bullets">
+            <li>Gom báo cáo từng phase vào một file cho task, ví dụ <code>reports/TASK-001.md</code>.</li>
+            <li>Ghi thay đổi chính, feedback đã xử lý, kết quả kiểm thử cuối và mục còn chưa kiểm tra.</li>
+            <li>Soạn commit message cho phần việc đã hoàn thành.</li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3>Dev kiểm tra và đưa lên Git</h3>
+          <ul class="bullets">
+            <li>Rà <code>git diff</code> để chắc thay đổi đúng phạm vi, rồi xem lại báo cáo và commit message.</li>
+            <li>Commit và push branch của task.</li>
+            <li>Mở Pull Request, kèm tóm tắt thay đổi và kết quả kiểm thử để người review đối chiếu.</li>
+          </ul>
+        </article>
+      </div>
+
+      <ol class="agent-flow" aria-label="Thứ tự bàn giao">
+        <li>Báo cáo tổng</li>
+        <li>Rà diff</li>
+        <li>Commit</li>
+        <li>Push branch</li>
+        <li>Pull Request</li>
+      </ol>
+    </div>
+  </section>
+</main><footer class="bottom"><div class="bottom-left"><button class="btn" id="outline-open">☰ Mục lục</button><span id="page-index" class="page-index"></span><span id="slide-name" class="slide-name"></span></div><div class="bottom-right"><span class="hint">← → / ↑ ↓ · F toàn màn hình</span><button class="btn" id="prev" aria-label="Phần trước">← <span class="hint">Trước</span></button><button class="btn primary" id="next" aria-label="Phần tiếp">Tiếp →</button></div></footer><dialog id="outline"><div class="dialog-head"><h2>Mục lục · AI Agent</h2><button class="btn" id="outline-close">Đóng ×</button></div><div class="outline-list"></div></dialog></body></html>
