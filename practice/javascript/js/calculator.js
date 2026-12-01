@@ -5,8 +5,11 @@
  * Nhận hai số a, b. Trả về tổng. Ví dụ add(10, 20) → 30.
  * Gợi ý: toán tử cộng và return.
  */
+
+
 function add(a, b) {
-    throw new Error("Chưa triển khai add().");
+   return (a + b);
+   
 }
 
 /**
@@ -15,7 +18,7 @@ function add(a, b) {
  * Gợi ý: chú ý thứ tự hai toán hạng.
  */
 function subtract(a, b) {
-    throw new Error("Chưa triển khai subtract().");
+    return (a - b);
 }
 
 /**
@@ -24,7 +27,7 @@ function subtract(a, b) {
  * Gợi ý: thử thêm một số thập phân.
  */
 function multiply(a, b) {
-    throw new Error("Chưa triển khai multiply().");
+    return(a * b);
 }
 
 /**
@@ -33,7 +36,7 @@ function multiply(a, b) {
  * Gợi ý: kiểm tra mẫu số trước. divide(10, 0) phải báo lỗi bằng Error.
  */
 function divide(a, b) {
-    throw new Error("Chưa triển khai divide().");
+    return( a / b );
 }
 
 /**
