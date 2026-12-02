@@ -1,85 +1,71 @@
-const DRINK_PALETTES = {
+export const HERO_IMAGE_SRC = './assets/drinks/hero-drinks.png';
+export const FLAVOR_THEMES = {
     'peach-tea': {
-        backdrop: '#FFF2E6',
-        liquidTop: '#F59E0B',
-        liquidBottom: '#C2410C',
-        accent: '#FED7AA',
-        foam: '#FFF7ED',
+        id: 'peach-tea',
+        imageSrc: './assets/drinks/peach-tea.png',
+        cutoutSrc: './assets/drinks/peach-tea-cutout.png',
+        spotlightBgLight: '#FFE6D4',
+        spotlightBgDark: '#261812',
+        badgeText: 'Bán chạy',
+        badgeTone: 'butter',
+        tastingNote: 'Hồng trà ủ lạnh thanh mát quyện lát đào chín giòn ngọt và lá bạc hà tươi.',
     },
     'lychee-tea': {
-        backdrop: '#FFF1F2',
-        liquidTop: '#FB7185',
-        liquidBottom: '#BE123C',
-        accent: '#FFE4E6',
-        foam: '#FFF5F5',
+        id: 'lychee-tea',
+        imageSrc: './assets/drinks/lychee-tea.png',
+        cutoutSrc: './assets/drinks/lychee-tea-cutout.png',
+        spotlightBgLight: '#FFDCE6',
+        spotlightBgDark: '#27131B',
+        badgeText: 'Thanh mát',
+        badgeTone: 'mint',
+        tastingNote: 'Trà đen trong veo thơm dịu kết hợp những trái vải ngâm mọng nước mát lạnh.',
     },
     'iced-milk-coffee': {
-        backdrop: '#F5EFEA',
-        liquidTop: '#78350F',
-        liquidBottom: '#D6B89C',
-        accent: '#FDE68A',
-        foam: '#FBF7F2',
+        id: 'iced-milk-coffee',
+        imageSrc: './assets/drinks/iced-milk-coffee.png',
+        cutoutSrc: './assets/drinks/iced-milk-coffee-cutout.png',
+        spotlightBgLight: '#F3E3D3',
+        spotlightBgDark: '#221A13',
+        badgeText: 'Quốc dân',
+        badgeTone: 'butter',
+        tastingNote: 'Cà phê phin đậm đà hòa quyện sữa đặc sánh béo, đánh thức năng lượng tức thì.',
     },
     'iced-black-coffee': {
-        backdrop: '#EFECE9',
-        liquidTop: '#451A03',
-        liquidBottom: '#1C1917',
-        accent: '#A8A29E',
-        foam: '#78350F',
+        id: 'iced-black-coffee',
+        imageSrc: './assets/drinks/iced-black-coffee.png',
+        cutoutSrc: './assets/drinks/iced-black-coffee-cutout.png',
+        spotlightBgLight: '#E8DFD7',
+        spotlightBgDark: '#1C1917',
+        badgeText: 'Đậm vị',
+        badgeTone: 'mint',
+        tastingNote: 'Cà phê rang mộc nguyên chất cùng lớp crema mỏng, đắng thanh hậu ngọt.',
     },
     'matcha-frappe': {
-        backdrop: '#E6F7F0',
-        liquidTop: '#10B981',
-        liquidBottom: '#047857',
-        accent: '#A7F3D0',
-        foam: '#FFFFFF',
+        id: 'matcha-frappe',
+        imageSrc: './assets/drinks/matcha-frappe.png',
+        cutoutSrc: './assets/drinks/matcha-frappe-cutout.png',
+        spotlightBgLight: '#D5F3E3',
+        spotlightBgDark: '#10261E',
+        badgeText: 'Yêu thích',
+        badgeTone: 'pink',
+        tastingNote: 'Bột matcha Nhật xay đá mịn mượt, phủ kem tươi béo nhẹ và bột trà xanh.',
     },
     'cocoa-frost': {
-        backdrop: '#F4EDE8',
-        liquidTop: '#7C2D12',
-        liquidBottom: '#431407',
-        accent: '#FDBA74',
-        foam: '#FFF7ED',
+        id: 'cocoa-frost',
+        imageSrc: './assets/drinks/cocoa-frost.png',
+        cutoutSrc: './assets/drinks/cocoa-frost-cutout.png',
+        spotlightBgLight: '#EEDAD0',
+        spotlightBgDark: '#231713',
+        badgeText: 'Đậm đà',
+        badgeTone: 'butter',
+        tastingNote: 'Ca cao nguyên chất xay mịn mát lạnh, phủ kem tươi và sốt sô-cô-la thơm lừng.',
     },
 };
 const CATEGORY_FALLBACK = {
-    tra: DRINK_PALETTES['peach-tea'],
-    'ca-phe': DRINK_PALETTES['iced-milk-coffee'],
-    'da-xay': DRINK_PALETTES['matcha-frappe'],
+    tra: FLAVOR_THEMES['peach-tea'],
+    'ca-phe': FLAVOR_THEMES['iced-milk-coffee'],
+    'da-xay': FLAVOR_THEMES['matcha-frappe'],
 };
-// Tạo đồ họa SVG ly đồ uống sắc nét, tải tức thì và không dùng emoji làm icon.
-export function createDrinkIllustration(id, category) {
-    const palette = DRINK_PALETTES[id] ?? CATEGORY_FALLBACK[category];
-    const gradId = `grad-${id.replace(/[^a-z0-9-]/gi, '')}`;
-    const isFrappe = category === 'da-xay';
-    const isTea = category === 'tra';
-    const toppingMarkup = isFrappe
-        ? `<path d="M56 54 C56 38, 70 30, 80 30 C92 30, 104 38, 104 54 Z" fill="${palette.foam}" stroke="#0B2E22" stroke-opacity="0.14" stroke-width="1.5"/>
-       <circle cx="72" cy="43" r="3" fill="${palette.liquidBottom}" opacity="0.55"/>
-       <circle cx="88" cy="40" r="2.5" fill="${palette.liquidBottom}" opacity="0.45"/>
-       <circle cx="81" cy="48" r="2.2" fill="${palette.liquidBottom}" opacity="0.4"/>`
-        : isTea
-            ? `<circle cx="71" cy="70" r="9" fill="${palette.accent}" opacity="0.9"/>
-         <circle cx="88" cy="83" r="8" fill="${palette.accent}" opacity="0.75"/>
-         <path d="M84 52 C92 44, 102 45, 100 54 C94 56, 87 56, 84 52 Z" fill="#047857"/>`
-            : `<rect x="65" y="64" width="12" height="12" rx="3" transform="rotate(-10 71 70)" fill="${palette.foam}" opacity="0.65"/>
-         <rect x="82" y="75" width="12" height="12" rx="3" transform="rotate(14 88 81)" fill="${palette.foam}" opacity="0.55"/>`;
-    return `
-    <svg class="drink-svg" viewBox="0 0 160 124" width="160" height="124" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="${palette.liquidTop}"/>
-          <stop offset="100%" stop-color="${palette.liquidBottom}"/>
-        </linearGradient>
-      </defs>
-      <rect width="160" height="124" rx="14" fill="${palette.backdrop}"/>
-      <circle cx="132" cy="26" r="22" fill="${palette.accent}" opacity="0.45"/>
-      <circle cx="28" cy="100" r="16" fill="${palette.accent}" opacity="0.35"/>
-      <line x1="92" y1="16" x2="84" y2="54" stroke="#0B2E22" stroke-width="4" stroke-linecap="round"/>
-      <path d="M55 54 L105 54 L98 106 C97.5 110, 94.5 112, 90.5 112 L69.5 112 C65.5 112, 62.5 110, 62 106 Z" fill="url(#${gradId})"/>
-      ${toppingMarkup}
-      <path d="M53 54 L107 54 L100 107 C99.3 111.5, 95.8 114, 91.2 114 L68.8 114 C64.2 114, 60.7 111.5, 60 107 Z" fill="none" stroke="#0B2E22" stroke-opacity="0.22" stroke-width="2"/>
-      <rect x="50" y="50" width="60" height="6" rx="3" fill="#FFFFFF" stroke="#0B2E22" stroke-opacity="0.2" stroke-width="1.5"/>
-    </svg>
-  `;
+export function getFlavorTheme(id, category) {
+    return FLAVOR_THEMES[id] ?? CATEGORY_FALLBACK[category];
 }

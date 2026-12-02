@@ -109,12 +109,15 @@ export function mountSlidingCategoryTabs(
 
   container.append(tablist);
 
-  // Giữ vị trí pill luôn khớp chính xác khi đổi kích thước màn hình (375px ↔ 1280px).
+  // Giữ vị trí pill luôn khớp chính xác khi đổi kích thước màn hình (375px ↔ 1280px) và sau khi nạp web font.
   if (typeof ResizeObserver !== 'undefined') {
     const observer = new ResizeObserver(() => movePill(false));
     observer.observe(tablist);
   }
   window.requestAnimationFrame(() => movePill(false));
+  if (document.fonts && typeof document.fonts.ready?.then === 'function') {
+    void document.fonts.ready.then(() => movePill(false));
+  }
 
   return {
     setActive(category: CategoryFilter, animate = true): void {

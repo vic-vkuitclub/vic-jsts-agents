@@ -105,7 +105,7 @@ export function createLucianEmptyState({
     subtitle.textContent = 'Bỏ bớt bộ lọc hoặc chọn gợi ý dưới đây để xem món ngay.';
   } else {
     subtitle.textContent =
-      'Thử nhập tiếng Việt có dấu (vd: Trà đào, Cà phê, đá xay) hoặc chọn nhanh món phổ biến.';
+      'Thử từ khóa khác (vd: Trà đào, Cà phê, đá xay) hoặc xóa bộ lọc để xem đủ 6 món.';
   }
 
   const popularWrap = document.createElement('div');

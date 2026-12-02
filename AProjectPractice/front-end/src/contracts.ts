@@ -10,6 +10,27 @@ export interface Drink {
   price: number;
 }
 
+export interface OrderItem {
+  itemId: string;
+  quantity: number;
+}
+
+export interface OrderReceipt {
+  orderId: string;
+  total: number;
+}
+
+export interface CartLineItem {
+  drink: Drink;
+  quantity: number;
+}
+
+export interface CompletedOrderRecord {
+  receipt: OrderReceipt;
+  lines: CartLineItem[];
+  createdAt: string;
+}
+
 export interface MenuApiResponse {
   items: Drink[];
 }

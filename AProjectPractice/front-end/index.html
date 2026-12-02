@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="VIC Mini Drinks — Xem thực đơn đồ uống, tìm kiếm, lọc theo nhóm và thêm vào giỏ hàng.">
+  <meta name="description" content="VIC Mini Drinks — Xem thực đơn 6 đồ uống thật, lướt ngang chọn hương vị, tìm kiếm, lọc theo nhóm và đặt đơn giả lập.">
   <title>VIC Mini Drinks — Thực đơn đồ uống</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314433D'/%3E%3Cpath d='M9 12h11v7a4 4 0 0 1-4 4h-3a4 4 0 0 1-4-4v-7Zm11 1h1.5a2.5 2.5 0 0 1 0 5H20' fill='none' stroke='%23FFF6EA' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,SOFT,WONK,wght@9..144,100,1,700..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/style.css">
   <link rel="stylesheet" href="./css/lucian-tokens.css">
   <link rel="stylesheet" href="./css/lucian-components.css">
@@ -16,25 +17,51 @@
 <body>
   <a class="skip-link" href="#thuc-don">Chuyển thẳng tới thực đơn</a>
 
+  <!-- Thanh thông báo trên cùng theo mẫu OLIPOP -->
+  <div class="promo-ribbon" role="note">
+    <div class="container promo-inner">
+      <svg class="promo-star" width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="M8 0 Q8 8 16 8 Q8 8 8 16 Q8 8 0 8 Q8 8 8 0 Z"/>
+      </svg>
+      <span>Pha mới mỗi buổi sinh hoạt CLB VIC · 6 hương vị thật từ 25.000đ</span>
+      <a class="promo-link" href="#thuc-don">Xem thực đơn</a>
+      <svg class="promo-star" width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="M8 0 Q8 8 16 8 Q8 8 8 16 Q8 8 0 8 Q8 8 8 0 Z"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Header dính nền kem sữa, logo vòm căn giữa (chỉ giữ chức năng thật) -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#dau-trang" aria-label="VIC Mini Drinks — Trang chủ">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M17 8h1a4 4 0 0 1 0 8h-1"></path>
-            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
-            <line x1="6" y1="2" x2="6" y2="4"></line>
-            <line x1="10" y1="2" x2="10" y2="4"></line>
-            <line x1="14" y1="2" x2="14" y2="4"></line>
-          </svg>
-        </span>
-        <span class="brand-text">VIC Mini Drinks</span>
+      <nav class="header-left" aria-label="Điều hướng chính">
+        <a class="nav-link" href="#thuc-don">Thực đơn</a>
+        <a class="nav-link" href="#theo-nhom">Theo nhóm</a>
+        <a class="nav-link" href="#chon-nhanh">Chọn nhanh</a>
+      </nav>
+
+      <a class="brand-arch" href="#dau-trang" aria-label="VIC Mini Drinks — Trang chủ">
+        <svg class="brand-arch-svg" viewBox="0 0 210 46" width="186" height="40" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="vic-arch-curve" d="M 14,38 Q 105,6 196,38" />
+          </defs>
+          <text class="brand-arch-text" text-anchor="middle">
+            <textPath href="#vic-arch-curve" startOffset="50%">VIC DRINKS</textPath>
+          </text>
+        </svg>
       </a>
 
-      <nav class="header-nav" aria-label="Điều hướng chính">
-        <a class="nav-link" href="#thuc-don">Thực đơn</a>
+      <div class="header-right">
         <div id="theme-toggle-slot"></div>
-        <div class="cart-pill" title="Số lượt món đã gửi sang addToCart(itemId)">
+        <button
+          type="button"
+          class="cart-pill"
+          id="open-cart-btn"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="cart-drawer"
+          aria-label="Mở giỏ hàng, hiện có 0 ly"
+        >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="8" cy="21" r="1"></circle>
             <circle cx="19" cy="21" r="1"></circle>
@@ -42,86 +69,51 @@
           </svg>
           <span class="cart-pill-label">Giỏ hàng</span>
           <span class="cart-pill-count" id="cart-counter-badge" aria-live="polite">0</span>
-        </div>
-      </nav>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="dau-trang">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <h1 id="hero-title">Đồ uống pha mới cho mỗi buổi sinh hoạt VIC</h1>
+    <!-- Section 1: Hero chia đôi 50/50 full-bleed y hệt trang chủ OLIPOP -->
+    <section class="hero-split" aria-labelledby="hero-title">
+      <div class="hero-left">
+        <div class="hero-left-inner">
+          <span class="sticker-badge tone-butter">Pha tươi mỗi ngày</span>
+          <h1 id="hero-title">Đồ uống mát lạnh cho buổi học VIC</h1>
           <p class="hero-lead">
-            Chọn nhanh từ trà trái cây, cà phê phin đến đá xay mát lạnh. Tìm món theo tên, lọc theo nhóm rồi thêm vào giỏ chỉ với một chạm.
+            Từ trà trái cây giòn ngọt, cà phê phin đậm đà đến đá xay kem mịn. Lướt chọn món yêu thích, thêm vào giỏ và đặt đơn trong vài giây.
           </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#thuc-don">Xem thực đơn</a>
-            <div class="quick-links" role="group" aria-label="Chọn nhanh nhóm đồ uống">
-              <button class="btn btn-ghost" type="button" data-quick-category="tra">Trà</button>
-              <button class="btn btn-ghost" type="button" data-quick-category="ca-phe">Cà phê</button>
-              <button class="btn btn-ghost" type="button" data-quick-category="da-xay">Đá xay</button>
-            </div>
-          </div>
+          <a class="btn btn-crimson" href="#thuc-don">Khám phá thực đơn</a>
         </div>
+      </div>
 
-        <div class="hero-visual" aria-hidden="true">
-          <svg class="hero-illustration" viewBox="0 0 420 280" width="420" height="280" focusable="false">
-            <rect x="0" y="0" width="420" height="280" rx="24" fill="#064E3B"/>
-            <circle cx="356" cy="54" r="68" fill="#059669" opacity="0.38"/>
-            <circle cx="64" cy="236" r="56" fill="#EA580C" opacity="0.22"/>
-
-            <g transform="translate(32 48)">
-              <rect width="106" height="176" rx="18" fill="#FFF7ED"/>
-              <line x1="62" y1="22" x2="54" y2="62" stroke="#0B2E22" stroke-width="4" stroke-linecap="round"/>
-              <path d="M26 62 L80 62 L73 128 C72.5 132 69.5 135 65 135 L41 135 C36.5 135 33.5 132 33 128 Z" fill="#EA580C"/>
-              <circle cx="44" cy="84" r="9" fill="#FED7AA"/>
-              <circle cx="62" cy="100" r="8" fill="#FDBA74"/>
-              <rect x="22" y="58" width="62" height="6" rx="3" fill="#FFFFFF"/>
-              <text x="53" y="158" text-anchor="middle" fill="#9A3412" font-size="12" font-weight="700" font-family="Be Vietnam Pro, sans-serif">Trà đào</text>
-            </g>
-
-            <g transform="translate(157 28)">
-              <rect width="106" height="196" rx="18" fill="#FFFFFF"/>
-              <line x1="60" y1="26" x2="53" y2="68" stroke="#0B2E22" stroke-width="4" stroke-linecap="round"/>
-              <path d="M26 68 L80 68 L73 142 C72.5 146 69.5 149 65 149 L41 149 C36.5 149 33.5 146 33 142 Z" fill="#78350F"/>
-              <path d="M31 114 L75 114 L73 142 C72.5 146 69.5 149 65 149 L41 149 C36.5 149 33.5 146 33 142 Z" fill="#E7D3BD"/>
-              <rect x="38" y="80" width="12" height="12" rx="3" fill="#F5EFEA" opacity="0.7" transform="rotate(-12 44 86)"/>
-              <rect x="55" y="92" width="11" height="11" rx="3" fill="#F5EFEA" opacity="0.6" transform="rotate(14 60 97)"/>
-              <rect x="22" y="64" width="62" height="6" rx="3" fill="#ECFDF5"/>
-              <text x="53" y="176" text-anchor="middle" fill="#0B2E22" font-size="12" font-weight="700" font-family="Be Vietnam Pro, sans-serif">Cà phê sữa</text>
-            </g>
-
-            <g transform="translate(282 54)">
-              <rect width="106" height="170" rx="18" fill="#ECFDF5"/>
-              <line x1="61" y1="18" x2="54" y2="58" stroke="#0B2E22" stroke-width="4" stroke-linecap="round"/>
-              <path d="M31 60 C31 44 43 36 53 36 C63 36 75 44 75 60 Z" fill="#FFFFFF"/>
-              <path d="M26 60 L80 60 L73 122 C72.5 126 69.5 129 65 129 L41 129 C36.5 129 33.5 126 33 122 Z" fill="#059669"/>
-              <rect x="22" y="56" width="62" height="6" rx="3" fill="#FFFFFF"/>
-              <text x="53" y="152" text-anchor="middle" fill="#065F46" font-size="12" font-weight="700" font-family="Be Vietnam Pro, sans-serif">Matcha đá xay</text>
-            </g>
-          </svg>
-        </div>
+      <div class="hero-right">
+        <img
+          class="hero-photo"
+          src="./assets/drinks/hero-drinks.png"
+          alt="Ba ly đồ uống thật của VIC Mini Drinks gồm Trà đào, Cà phê sữa đá và Matcha đá xay trên bàn nắng ấm"
+          width="1200"
+          height="896"
+          fetchpriority="high"
+        >
+        <span class="hero-floating-sticker" aria-hidden="true">6 hương vị thật</span>
       </div>
     </section>
 
-    <section class="menu-section" id="thuc-don" aria-labelledby="menu-heading">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 id="menu-heading">Thực đơn hôm nay</h2>
-            <p class="results-summary" id="results-summary" role="status" aria-live="polite">
-              Đang tải danh sách đồ uống…
-            </p>
-          </div>
-        </div>
+    <!-- Section 2: Carousel lướt xem ngang "Thực đơn đồ uống" y hệt "Shop our collections" của OLIPOP -->
+    <section class="collection-section" id="thuc-don" aria-labelledby="menu-heading">
+      <div class="container collection-header">
+        <h2 id="menu-heading">Thực đơn đồ uống</h2>
 
-        <div class="controls-bar" role="region" aria-label="Tìm kiếm và lọc thực đơn">
+        <div class="collection-controls" role="region" aria-label="Tìm kiếm và lọc thực đơn">
+          <div id="category-filter-group"></div>
+
           <form class="search-form" id="menu-search-form" role="search">
-            <label class="search-label" for="menu-search-input">Tìm đồ uống theo tên</label>
+            <label class="visually-hidden" for="menu-search-input">Tìm đồ uống theo tên</label>
             <div class="search-field">
               <span class="search-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="11" cy="11" r="8"></circle>
                   <path d="m21 21-4.3-4.3"></path>
                 </svg>
@@ -140,63 +132,203 @@
                 aria-label="Xóa từ khóa tìm kiếm"
                 hidden
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M18 6 6 18"></path>
                   <path d="m6 6 12 12"></path>
                 </svg>
               </button>
             </div>
           </form>
+        </div>
 
-          <div class="filter-wrap">
-            <span class="filter-label">Nhóm đồ uống</span>
-            <div id="category-filter-group"></div>
+        <p class="results-summary" id="results-summary" role="status" aria-live="polite">
+          Đang tải danh sách đồ uống…
+        </p>
+      </div>
+
+      <!-- Khung lướt ngang full-bleed kèm 2 nút mũi tên tròn nổi hai bên như OLIPOP -->
+      <div class="carousel-stage">
+        <button
+          type="button"
+          class="carousel-arrow carousel-arrow-prev"
+          id="carousel-prev"
+          aria-label="Lướt thực đơn sang trái"
+          hidden
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+        </button>
+
+        <div id="menu-region" class="menu-region" role="tabpanel" aria-busy="true"></div>
+
+        <button
+          type="button"
+          class="carousel-arrow carousel-arrow-next"
+          id="carousel-next"
+          aria-label="Lướt thực đơn sang phải"
+          hidden
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 3: Chọn theo 3 dòng đồ uống thật từ backend (y hệt "Shop by fiber line" của OLIPOP) -->
+    <section class="category-showcase" id="theo-nhom" aria-labelledby="category-showcase-title">
+      <div class="container">
+        <h2 id="category-showcase-title">Chọn theo dòng đồ uống</h2>
+        <div class="category-cards">
+          <article class="category-card">
+            <div class="category-card-media">
+              <img src="./assets/drinks/peach-tea.png" alt="Ly Trà đào thật mát lạnh" width="720" height="720" loading="lazy">
+              <span class="sticker-badge tone-butter category-card-sticker">Từ 30.000đ</span>
+            </div>
+            <h3>Dòng Trà trái cây</h3>
+            <p>Trà đào &amp; Trà vải ủ lạnh trong veo, dịu ngọt giải khát.</p>
+            <button class="btn btn-pill-primary" type="button" data-filter-jump="tra">Xem nhóm Trà</button>
+          </article>
+
+          <article class="category-card">
+            <div class="category-card-media">
+              <img src="./assets/drinks/iced-milk-coffee.png" alt="Ly Cà phê sữa đá thật" width="720" height="720" loading="lazy">
+              <span class="sticker-badge tone-mint category-card-sticker">Từ 25.000đ</span>
+            </div>
+            <h3>Dòng Cà phê phin</h3>
+            <p>Cà phê sữa đá &amp; Cà phê đen đá đậm đà, tỉnh táo suốt buổi học.</p>
+            <button class="btn btn-pill-primary" type="button" data-filter-jump="ca-phe">Xem nhóm Cà phê</button>
+          </article>
+
+          <article class="category-card">
+            <div class="category-card-media">
+              <img src="./assets/drinks/matcha-frappe.png" alt="Ly Matcha đá xay thật phủ kem" width="720" height="720" loading="lazy">
+              <span class="sticker-badge tone-pink category-card-sticker">Từ 42.000đ</span>
+            </div>
+            <h3>Dòng Đá xay kem mịn</h3>
+            <p>Matcha đá xay &amp; Ca cao đá xay mát lạnh, lớp kem phủ thơm béo.</p>
+            <button class="btn btn-pill-primary" type="button" data-filter-jump="da-xay">Xem nhóm Đá xay</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Spotlight chọn nhanh 50/50 đổi màu nền theo từng hương vị (y hệt PDP/Split OLIPOP) -->
+    <section class="spotlight-split" id="chon-nhanh" aria-labelledby="spotlight-title">
+      <div class="container spotlight-grid">
+        <div class="spotlight-media">
+          <div class="spotlight-frame">
+            <img
+              id="spotlight-photo"
+              src="./assets/drinks/peach-tea.png"
+              alt="Ảnh chụp thật Trà đào"
+              width="720"
+              height="720"
+              loading="lazy"
+            >
+            <span class="sticker-badge tone-butter spotlight-sticker" id="spotlight-badge">Bán chạy</span>
           </div>
         </div>
 
-        <div id="menu-region" class="menu-region" role="tabpanel" aria-busy="true"></div>
+        <div class="spotlight-info">
+          <span class="spotlight-category" id="spotlight-category">Trà</span>
+          <h2 id="spotlight-title">Trà đào</h2>
+          <p class="spotlight-desc" id="spotlight-desc">
+            Hồng trà ủ lạnh thanh mát quyện lát đào chín giòn ngọt và lá bạc hà tươi.
+          </p>
+
+          <div class="spotlight-block">
+            <span class="spotlight-label">Hương vị: <strong id="spotlight-flavor-name">Trà đào</strong></span>
+            <div class="flavor-swatches" id="spotlight-swatches" role="group" aria-label="Chọn hương vị xem chi tiết"></div>
+          </div>
+
+          <div class="spotlight-block">
+            <span class="spotlight-label">Số lượng thêm nhanh:</span>
+            <div class="qty-pills" id="spotlight-qty-pills" role="group" aria-label="Chọn số lượng ly">
+              <button type="button" class="qty-pill" data-spotlight-qty="1" aria-pressed="true">1 ly</button>
+              <button type="button" class="qty-pill" data-spotlight-qty="2" aria-pressed="false">2 ly</button>
+              <button type="button" class="qty-pill" data-spotlight-qty="3" aria-pressed="false">3 ly</button>
+            </div>
+          </div>
+
+          <div class="spotlight-cta-row">
+            <button type="button" class="btn btn-pill-primary spotlight-add-btn" id="spotlight-add-btn">
+              Thêm vào giỏ · <span id="spotlight-total-price">30.000đ</span>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- Slide-over Giỏ hàng & Đặt đơn thật (POST /api/orders) -->
+  <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+  <aside
+    class="cart-drawer"
+    id="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-drawer-title"
+    hidden
+  >
+    <div class="cart-drawer-header">
+      <h2 id="cart-drawer-title">Giỏ hàng của bạn</h2>
+      <button
+        type="button"
+        class="drawer-close-btn"
+        id="close-cart-btn"
+        aria-label="Đóng giỏ hàng"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="cart-drawer-body" id="cart-drawer-body"></div>
+    <div class="cart-drawer-footer" id="cart-drawer-footer" hidden></div>
+  </aside>
+
   <div id="toast-dock"></div>
+
+  <!-- Dải sóng chuyển tiếp xuống Footer xanh ngọc sâu y hệt OLIPOP -->
+  <div class="footer-wave-wrap" aria-hidden="true">
+    <svg class="footer-wave" viewBox="0 0 1440 72" preserveAspectRatio="none" focusable="false">
+      <path d="M0,36 C320,78 620,2 960,42 C1180,68 1340,22 1440,34 L1440,72 L0,72 Z" fill="currentColor"/>
+    </svg>
+  </div>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-note">VIC Mini Drinks — Team 1 Frontend (Trang chủ &amp; Thực đơn). Giá hiển thị bằng VNĐ.</p>
-
-      <details class="qa-panel">
-        <summary>Công cụ kiểm thử QA (Team 1)</summary>
-        <div class="qa-body">
-          <dl class="qa-meta">
-            <div>
-              <dt>Nguồn dữ liệu:</dt>
-              <dd id="qa-source">Đang kiểm tra…</dd>
-            </div>
-            <div>
-              <dt>Request gần nhất:</dt>
-              <dd><code id="qa-request-url">/api/menu</code></dd>
-            </div>
-          </dl>
-
-          <div class="qa-toggles">
-            <label class="qa-check">
-              <input type="checkbox" id="qa-simulate-error">
-              <span>Giả lập lỗi API để kiểm thử trạng thái lỗi &amp; nút Thử lại</span>
-            </label>
-            <label class="qa-check">
-              <input type="checkbox" id="qa-strict-api">
-              <span>Tắt dữ liệu fallback (bắt buộc gọi backend thật)</span>
-            </label>
-          </div>
-
-          <div class="qa-log-head">
-            <span>Nhật ký gọi <code>addToCart(itemId)</code></span>
-            <button class="btn-link" type="button" id="qa-reset-cart-log">Xóa nhật ký</button>
-          </div>
-          <ul class="qa-log-list" id="qa-cart-log"></ul>
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <span class="footer-wordmark">VIC DRINKS</span>
+          <p class="footer-note">
+            Quầy đồ uống pha tươi mỗi ngày của CLB VIC — trà trái cây thanh mát, cà phê phin đậm đà và đá xay kem mịn.
+          </p>
         </div>
-      </details>
+
+        <nav class="footer-links" aria-label="Liên kết nhanh">
+          <div>
+            <h3>Thực đơn</h3>
+            <a href="#thuc-don" data-filter-jump="">Tất cả 6 món</a>
+            <a href="#thuc-don" data-filter-jump="tra">Trà trái cây</a>
+            <a href="#thuc-don" data-filter-jump="ca-phe">Cà phê phin</a>
+            <a href="#thuc-don" data-filter-jump="da-xay">Đá xay kem mịn</a>
+          </div>
+          <div>
+            <h3>Đặt đồ uống</h3>
+            <a href="#chon-nhanh">Chọn nhanh hương vị</a>
+            <button type="button" class="footer-action-link" id="footer-open-cart">Mở giỏ hàng &amp; đặt đơn</button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 VIC Mini Drinks · Câu lạc bộ VIC</p>
+        <p>Giá đã bao gồm pha chế · Đơn vị VNĐ</p>
+      </div>
     </div>
   </footer>
 </body>
