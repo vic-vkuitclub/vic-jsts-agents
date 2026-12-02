@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VIC Mini Drinks · Menu</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="cart-drawer.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top">VIC Mini Drinks</a>
+    <div class="header-actions">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Chuyển sang giao diện tối" aria-pressed="false">
+        <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.6 8.6 0 1 0 20.2 15.4Z"/></svg>
+      </button>
+      <button type="button" id="cart-button" class="cart-btn" aria-haspopup="dialog" aria-controls="cart-drawer" aria-expanded="false">
+        Giỏ hàng <span id="cart-count" class="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <h1 id="hero-title">Hôm nay uống gì?</h1>
+        <p class="hero__lede">Trà trái cây, cà phê và sinh tố pha theo ly. Chọn món, xem giỏ rồi đặt đơn ngay trên một trang.</p>
+        <ol class="steps" aria-label="Các bước đặt món">
+          <li>Chọn món</li>
+          <li>Xem giỏ</li>
+          <li>Đặt đơn</li>
+        </ol>
+        <a class="hero__cta" href="#menu">Xem menu</a>
+      </div>
+      <div class="hero__art" aria-hidden="true">
+        <span class="hero__block" style="--tile: #F8DCCB"><img src="img/peach-tea.svg" alt="" width="160" height="160"></span>
+        <span class="hero__block" style="--tile: #EBDDCB"><img src="img/ca-phe-sua-da.svg" alt="" width="160" height="160"></span>
+        <span class="hero__block" style="--tile: #DDEAC6"><img src="img/sinh-to-bo.svg" alt="" width="160" height="160"></span>
+      </div>
+    </section>
+
+    <section id="menu" class="menu" aria-labelledby="menu-title">
+      <div class="menu__head">
+        <h2 id="menu-title">Menu</h2>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+      </div>
+
+      <div class="toolbar">
+        <div class="field">
+          <label for="search">Tìm món</label>
+          <input id="search" type="search" placeholder="Ví dụ: trà đào" autocomplete="off">
+        </div>
+        <div id="chips" class="chips" role="group" aria-label="Lọc theo nhóm"></div>
+      </div>
+
+      <ul id="menu-list" class="menu-grid"></ul>
+
+      <div id="empty" class="empty" hidden>
+        <p id="empty-text"></p>
+        <button type="button" id="reset-filters" class="reset-btn">Xóa bộ lọc</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Giỏ hàng: port Lucian #240 (drawer) + #018 (bộ tăng giảm). Xem cart-drawer.js. -->
+  <div id="cart-drawer" class="ux u240">
+    <div class="u240-ov" aria-hidden="true"></div>
+    <aside class="u240-dr" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
+      <div class="u240-dh">
+        <h2 id="cart-title">Giỏ hàng <i class="u240-ct">0</i></h2>
+        <button type="button" class="u240-x" aria-label="Đóng giỏ hàng"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M2 2l7 7M9 2L2 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="u240-ls"></div>
+      <div class="u240-empty" hidden>
+        <p>Giỏ đang trống. Chọn một món ở menu để bắt đầu.</p>
+        <button type="button" class="u240-browse">Xem menu</button>
+      </div>
+      <div class="u240-ft">
+        <div class="u240-sm">Tạm tính<b class="u240-tt"></b></div>
+        <p class="u240-hint">Tổng chính thức do hệ thống tính khi đặt đơn.</p>
+        <button type="button" class="u240-ck">Đặt đơn</button>
+        <p class="u240-note"></p>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="cart-stub.js"></script>
+  <script src="menu.js"></script>
+  <script src="cart-drawer.js"></script>
+</body>
+</html>

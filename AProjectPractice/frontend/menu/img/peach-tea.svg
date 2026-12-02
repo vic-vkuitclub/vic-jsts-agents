@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" aria-hidden="true">
+  <defs>
+    <clipPath id="glass"><path d="M50 38H110L102 138Q101 142 97 142H63Q59 142 58 138Z"/></clipPath>
+  </defs>
+  <circle cx="80" cy="80" r="72" fill="#F8E4D8"/>
+  <path d="M94 36L104 6" stroke="#b8325a" stroke-width="5" stroke-linecap="round"/>
+  <g clip-path="url(#glass)">
+    <path d="M40 62Q55 56 70 62T100 62T120 62V146H40Z" fill="#F4A87F"/>
+  </g>
+  <rect x="64" y="86" width="19" height="19" rx="4" transform="rotate(-12 73 95)" fill="#fff" fill-opacity=".55" stroke="#1f2b24" stroke-width="2"/>
+  <rect x="84" y="104" width="16" height="16" rx="4" transform="rotate(10 92 112)" fill="#fff" fill-opacity=".55" stroke="#1f2b24" stroke-width="2"/>
+  <path d="M50 38H110L102 138Q101 142 97 142H63Q59 142 58 138Z" fill="none" stroke="#1f2b24" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M48 38H112" stroke="#1f2b24" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="116" cy="40" r="13" fill="#F08A5D" stroke="#1f2b24" stroke-width="2.5"/>
+  <path d="M116 27a13 13 0 0 0 0 26z" fill="#FBC9A8"/>
+  <ellipse cx="117" cy="40" rx="3.5" ry="5" fill="#B5542F"/>
+</svg>
