@@ -6,7 +6,7 @@
  * Gợi ý: toán tử cộng và return.
  */
 function add(a, b) {
-    throw new Error("Chưa triển khai add().");
+    return a+ b ;
 }
 
 /**
@@ -15,7 +15,7 @@ function add(a, b) {
  * Gợi ý: chú ý thứ tự hai toán hạng.
  */
 function subtract(a, b) {
-    throw new Error("Chưa triển khai subtract().");
+    return a- b ;
 }
 
 /**
@@ -24,7 +24,7 @@ function subtract(a, b) {
  * Gợi ý: thử thêm một số thập phân.
  */
 function multiply(a, b) {
-    throw new Error("Chưa triển khai multiply().");
+    return a*b;
 }
 
 /**
@@ -33,7 +33,10 @@ function multiply(a, b) {
  * Gợi ý: kiểm tra mẫu số trước. divide(10, 0) phải báo lỗi bằng Error.
  */
 function divide(a, b) {
-    throw new Error("Chưa triển khai divide().");
+   if (b === 0) {
+       throw new Error("Mẫu số không thể bằng 0.");
+   }
+   return a / b;
 }
 
 /**
@@ -44,7 +47,17 @@ function divide(a, b) {
  * hoặc giá trị không hữu hạn. Thử validateInput("abc", "10").
  */
 function validateInput(a, b) {
-    throw new Error("Chưa triển khai validateInput().");
+    a = a.trim();
+    b = b.trim();
+    a = Number(a);
+    b = Number(b);
+    if (!Number.isFinite(a)) {
+        throw new Error("Giá trị A không hợp lệ.");
+    }
+    if (!Number.isFinite(b)) {
+        throw new Error("Giá trị B không hợp lệ.");
+    }
+    return [a, b];
 }
 
 /**
@@ -55,5 +68,17 @@ function validateInput(a, b) {
  * Ném Error cho toán tử lạ. Dùng console.log() để quan sát dữ liệu khi gỡ lỗi.
  */
 function calculate(a, b, operator) {
-    throw new Error("Chưa triển khai calculate(). Hãy mở file Calculator và hoàn thành các TODO.");
+    const [numA, numB] = validateInput(a, b);
+    switch (operator) {
+        case "+":
+            return add(numA, numB);
+        case "-":
+            return subtract(numA, numB);
+        case "*":
+            return multiply(numA, numB);
+        case "/":
+            return divide(numA, numB);
+        default:
+            throw new Error("Toán tử không hợp lệ.");
+    }
 }

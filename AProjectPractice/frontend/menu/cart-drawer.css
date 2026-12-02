@@ -1,0 +1,380 @@
+:root {
+  --ux-surface: #ffffff;
+  /* Lucian UX/UI Prompt #240 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#240 */
+  /* Lucian UX/UI Prompt #018 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#018 */
+  /* Lucian UX/UI Prompt theme tokens · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/ */
+  /* Port theo lucian-uxui/references/porting.md. Token --ux-* trỏ về biến của dự án (§1).
+     License không nằm ở dòng 1 vì AGENTS.md cấm comment ở hai dòng đầu file. */
+  --ux-surface-2: #eef2ea;
+  --ux-surface-3: #dde5d8;
+  --ux-page: var(--paper);
+  --ux-ink: var(--ink);
+  --ux-ink-2: var(--muted);
+  --ux-ink-3: var(--muted);
+  --ux-line: rgba(31, 43, 36, 0.12);
+  --ux-line-2: rgba(31, 43, 36, 0.2);
+  --ux-accent: var(--hibiscus);
+  --ux-accent-ink: #ffffff;
+  --ux-shadow: rgba(31, 43, 36, 0.14);
+  --ux-shadow-strong: rgba(31, 43, 36, 0.3);
+  --ux-ease: cubic-bezier(.2, .8, .2, 1);
+  --ux-spring: cubic-bezier(.34, 1.45, .64, 1);
+}
+
+:root[data-theme="dark"] {
+  --ux-surface: #222e26;
+  --ux-surface-2: #2d3b31;
+  --ux-surface-3: #3b4b40;
+  --ux-line: rgba(237, 243, 237, 0.14);
+  --ux-line-2: rgba(237, 243, 237, 0.24);
+  --ux-shadow: rgba(0, 0, 0, 0.32);
+  --ux-shadow-strong: rgba(0, 0, 0, 0.5);
+}
+
+/* ── .ux base (tokens.css). Font dùng của dự án theo porting.md §1. ── */
+.ux, .ux *, .ux *::before, .ux *::after { box-sizing: border-box; }
+.ux {
+  font-family: inherit;
+  color: var(--ux-ink);
+  letter-spacing: -0.01em;
+  -webkit-tap-highlight-color: transparent;
+  overflow-wrap: break-word;
+}
+:where(.ux) :is(button, input, textarea, select) { font: inherit; color: inherit; }
+:where(.ux) button { cursor: pointer; }
+.ux :focus-visible { outline: 2px solid var(--ux-accent); outline-offset: 3px; }
+.ux [hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ux, .ux *, .ux *::before, .ux *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ══ #240 Cart drawer ══
+   Đổi so với gốc: khung demo 300×480 → lớp phủ cố định toàn màn hình; bỏ trang sản phẩm mẫu
+   (.u240-pg) và thanh freeship (.u240-fs); chữ và nút được nâng lên ≥16px / ≥44px theo ui-ux-pro-max. */
+.u240 {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.u240.is-open { pointer-events: auto; }
+
+.u240-ov {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 20, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+
+.u240.is-open .u240-ov { opacity: 1; pointer-events: auto; }
+
+/* Gốc: width 268px. */
+.u240-dr {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(26rem, 100%);
+  display: flex;
+  flex-direction: column;
+  background: var(--ux-surface);
+  box-shadow: -20px 0 40px -20px rgba(0, 0, 0, 0.35);
+  transform: translateX(105%);
+  transition: transform 0.45s cubic-bezier(.3, 1, .3, 1);
+  border-radius: 24px 0 0 24px;
+}
+
+.u240.is-open .u240-dr { transform: none; }
+
+.u240-dh {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 22px 14px 12px 22px;
+}
+
+/* Gốc: <b> 16px. Dùng h2 làm nhãn của dialog và font tiêu đề của dự án. */
+.u240-dh h2 {
+  margin: 0 auto 0 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.u240-dh h2 i {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  margin-left: 0.5rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--ux-accent);
+  color: var(--ux-accent-ink);
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.875rem;
+  font-weight: 700;
+  vertical-align: 0.35em;
+}
+
+/* Gốc: 30px. */
+.u240-x {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ux-surface-2);
+  color: var(--ux-ink-2);
+  display: grid;
+  place-items: center;
+}
+
+.u240-x svg { width: 14px; height: 14px; }
+
+.u240-ls {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 14px;
+}
+
+.u240-it {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.4s cubic-bezier(.3, .8, .3, 1) 0.15s, opacity 0.25s;
+}
+
+.u240-it > div { min-height: 0; overflow: hidden; }
+.u240-it.is-gone { grid-template-rows: 0fr; opacity: 0; }
+
+.u240-in {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 6px;
+  border-bottom: 1px solid var(--ux-line);
+  transition: transform 0.3s cubic-bezier(.5, 0, .75, 0);
+}
+
+.u240-it.is-gone .u240-in { transform: translateX(110%); }
+.u240-it.is-fl .u240-in { animation: u240-fl 1.2s ease; }
+
+@keyframes u240-fl {
+  20% { background: color-mix(in srgb, var(--ux-accent) 12%, transparent); }
+}
+
+/* Gốc: khối màu 46×52. Thay bằng minh họa SVG của món. */
+.u240-th { flex: none; width: 56px; height: 56px; }
+
+.u240-tx { flex: 1; min-width: 0; }
+
+/* Gốc: 12px và 9.5px. */
+.u240-tx b { display: block; font-size: 1rem; font-weight: 700; }
+.u240-tx small {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--ux-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.u240-pr {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Gốc: 22px — dưới cả ngưỡng 24px của WCAG 2.5.8. */
+.u240-rm {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ux-ink-3);
+  display: grid;
+  place-items: center;
+}
+
+.u240-rm:hover { background: var(--ux-surface-2); color: #be123c; }
+.u240-rm svg { width: 18px; height: 18px; }
+
+/* Mới: trạng thái giỏ trống (bản gốc luôn có món mẫu). */
+.u240-empty {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  padding: 1.5rem 22px;
+}
+
+.u240-empty p { margin: 0; }
+
+.u240-browse {
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border: 2px solid var(--ux-ink);
+  border-radius: 999px;
+  background: transparent;
+  font-weight: 600;
+}
+
+.u240-ft {
+  padding: 14px 22px 22px;
+  border-top: 1px solid var(--ux-line);
+}
+
+.u240-sm {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ux-ink-2);
+}
+
+/* Gốc: 18px. */
+.u240-sm b {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ux-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.u240-hint { margin: 4px 0 0; font-size: 0.875rem; color: var(--ux-ink-3); }
+
+/* Gốc: 44px, chữ 13px. */
+.u240-ck {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ux-accent);
+  color: var(--ux-accent-ink);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.u240-ck:disabled { background: var(--ux-surface-3); color: var(--ux-ink-2); cursor: not-allowed; }
+.u240-note { margin: 8px 0 0; font-size: 0.875rem; color: var(--ux-ink-2); }
+.u240-note:empty { display: none; }
+
+.u240 button:focus-visible { outline: 2px solid var(--ux-accent); outline-offset: 2px; }
+
+.u240-dg {
+  display: inline-block;
+  height: 1.2em;
+  overflow: hidden;
+  line-height: 1.2;
+  vertical-align: bottom;
+}
+
+.u240-dg span { display: block; transition: transform 0.45s cubic-bezier(.3, 1.25, .5, 1); }
+
+@media (max-width: 30rem) {
+  .u240-dr { border-radius: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u240-dr, .u240-ov, .u240-it, .u240-in, .u240-dg span { transition: none; }
+  .u240-it.is-fl .u240-in { animation: none; }
+}
+
+/* ══ #018 Rolling quantity stepper (đặt trong từng dòng của giỏ) ══
+   Đổi so với gốc: bỏ khung 320×240 và phần tổng riêng; giữ nguyên kích thước nút, số lăn và lắc đầu. */
+.u018-step {
+  display: inline-flex;
+  align-items: center;
+  height: 60px;
+  margin-top: 10px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--ux-surface);
+  box-shadow: 0 0 0 1px var(--ux-line), 0 16px 30px -22px var(--ux-shadow-strong);
+}
+
+.u018-step.is-shake { animation: u018-no 0.42s var(--ux-ease); }
+
+@keyframes u018-no {
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
+.u018-b {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--ux-surface-2);
+  color: var(--ux-ink);
+  display: grid;
+  place-items: center;
+  transition: transform 0.4s var(--ux-spring), background-color 0.25s var(--ux-ease), opacity 0.3s var(--ux-ease);
+}
+
+.u018-b:hover { background: var(--ux-surface-3); }
+.u018-b:active { transform: scale(.86); }
+.u018-b:focus-visible { outline: 2px solid var(--ux-accent); outline-offset: 2px; }
+.u018-b[aria-disabled="true"] { opacity: 0.35; }
+
+.u018-b svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.u018-b.pl { background: var(--ux-ink); color: var(--ux-page); }
+.u018-b.pl:hover { background: var(--ux-ink); }
+
+.u018-num {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 56px;
+  height: 34px;
+  overflow: hidden;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 34px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.u018-col {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.55s var(--ux-spring), width 0.4s var(--ux-ease), opacity 0.3s var(--ux-ease);
+}
+
+.u018-col span { height: 34px; text-align: center; }
+.u018-col.is-hide { width: 0 !important; opacity: 0; }
+
+.u018-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

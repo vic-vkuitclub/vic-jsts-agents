@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" aria-hidden="true">
+  <defs>
+    <clipPath id="glass"><path d="M50 38H110L102 138Q101 142 97 142H63Q59 142 58 138Z"/></clipPath>
+  </defs>
+  <circle cx="80" cy="80" r="72" fill="#EFE6DC"/>
+  <g clip-path="url(#glass)">
+    <rect x="40" y="62" width="80" height="84" fill="#F5EBDD"/>
+    <rect x="40" y="62" width="80" height="34" fill="#6B4226"/>
+    <path d="M40 96H120" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+  </g>
+  <rect x="64" y="72" width="19" height="19" rx="4" transform="rotate(-10 73 81)" fill="#fff" fill-opacity=".45" stroke="#1f2b24" stroke-width="2"/>
+  <rect x="84" y="78" width="17" height="17" rx="4" transform="rotate(8 92 86)" fill="#fff" fill-opacity=".45" stroke="#1f2b24" stroke-width="2"/>
+  <path d="M50 38H110L102 138Q101 142 97 142H63Q59 142 58 138Z" fill="none" stroke="#1f2b24" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M48 38H112" stroke="#1f2b24" stroke-width="3" stroke-linecap="round"/>
+</svg>
