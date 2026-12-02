@@ -1,0 +1,900 @@
+/* ============================================================================
+   Lucian UX/UI Prompt #447 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#447
+   Day–night dark mode toggle (scaled cleanly into header slot via wrapper)
+   ============================================================================ */
+.u447 {
+  position: relative;
+  width: 78px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.u447-scale {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 176px;
+  height: 74px;
+  transform: translate(-50%, -50%) scale(0.44);
+  transform-origin: center;
+}
+
+.u447-b {
+  position: relative;
+  width: 176px;
+  height: 74px;
+  padding: 0;
+  border: 0;
+  border-radius: 37px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #4FA8F7;
+  box-shadow:
+    inset 0 3px 7px rgba(0, 0, 0, 0.28),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.25),
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 10px 24px -14px rgba(20, 40, 90, 0.55);
+  transition: transform 0.45s var(--ux-spring);
+}
+
+.u447-b:active {
+  transform: scale(0.97);
+}
+
+.u447 .u447-b:focus-visible {
+  outline: 6px solid var(--ux-accent);
+  outline-offset: 6px;
+}
+
+.u447-b > * {
+  position: absolute;
+  pointer-events: none;
+}
+
+.u447-sky {
+  inset: 0;
+  background: linear-gradient(180deg, #3E97EC, #86C8FF);
+  transition: opacity 0.6s;
+}
+
+.u447-ngt {
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(180deg, #151840, #2C3170);
+  transition: opacity 0.6s;
+}
+
+.u447-halo {
+  left: 6px;
+  top: 6px;
+  width: 62px;
+  height: 62px;
+  transition: transform 0.75s var(--ux-spring);
+}
+
+.u447-halo i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  transform: translate(-50%, -50%);
+}
+
+.u447-halo i:nth-child(1) { width: 96px; height: 96px; }
+.u447-halo i:nth-child(2) { width: 132px; height: 132px; background: rgba(255, 255, 255, 0.09); }
+.u447-halo i:nth-child(3) { width: 170px; height: 170px; background: rgba(255, 255, 255, 0.06); }
+
+.u447-cl {
+  right: -14px;
+  bottom: -16px;
+  width: 136px;
+  height: 68px;
+  transition: transform 0.6s var(--ux-ease) 0.05s;
+}
+
+.u447-cl g {
+  animation: u447-drift 7s ease-in-out infinite alternate;
+}
+
+.u447-cl g + g {
+  animation-duration: 5.5s;
+}
+
+@keyframes u447-drift {
+  to { transform: translateX(-5px); }
+}
+
+.u447-sr {
+  left: 16px;
+  top: 8px;
+  width: 90px;
+  height: 58px;
+  opacity: 0;
+  transform: translateY(-36px);
+  transition: transform 0.6s var(--ux-ease), opacity 0.4s;
+}
+
+.u447-sr path,
+.u447-sr circle {
+  fill: #FFFFFF;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: u447-tw 2.4s ease-in-out infinite;
+}
+
+.u447-sr :nth-child(2n) { animation-delay: -0.8s; }
+.u447-sr :nth-child(3n) { animation-delay: -1.6s; }
+
+@keyframes u447-tw {
+  50% { opacity: 0.45; transform: scale(0.7); }
+}
+
+.u447-th {
+  left: 6px;
+  top: 6px;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFE27A, #FFC21F 60%, #F2A900);
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.28),
+    inset -3px -4px 6px rgba(190, 110, 0, 0.35),
+    inset 3px 3px 5px rgba(255, 255, 255, 0.45);
+  transition: transform 0.75s var(--ux-spring);
+}
+
+.u447-th::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #F4F3FA, #D6D3E6 65%, #B9B5CF);
+  box-shadow:
+    inset -3px -4px 6px rgba(70, 64, 110, 0.35),
+    inset 3px 3px 5px rgba(255, 255, 255, 0.6);
+  opacity: 0;
+  transition: opacity 0.45s 0.1s;
+}
+
+.u447-th svg {
+  position: absolute;
+  inset: 0;
+  width: 62px;
+  height: 62px;
+}
+
+.u447-th circle {
+  fill: #A9A4C4;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  transition: opacity 0.3s, transform 0.5s var(--ux-spring);
+}
+
+.u447-th circle:nth-child(2) { transition-delay: 0.06s; }
+.u447-th circle:nth-child(3) { transition-delay: 0.12s; }
+
+.u447-b[aria-checked="true"] .u447-ngt { opacity: 1; }
+.u447-b[aria-checked="true"] .u447-halo { transform: translateX(102px); }
+.u447-b[aria-checked="true"] .u447-th { transform: translateX(102px) rotate(200deg); }
+.u447-b[aria-checked="true"] .u447-th::before { opacity: 1; }
+.u447-b[aria-checked="true"] .u447-th circle { opacity: 1; transform: none; transition-delay: 0.25s; }
+.u447-b[aria-checked="true"] .u447-cl { transform: translateY(56px); transition-delay: 0s; }
+.u447-b[aria-checked="true"] .u447-sr { opacity: 1; transform: none; transition-delay: 0.15s; }
+
+/* ============================================================================
+   Lucian UX/UI Prompt #039 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#039
+   Sliding pill tabs for category filtering (Tất cả / Trà / Cà phê / Đá xay)
+   ============================================================================ */
+.u039 {
+  position: relative;
+  max-width: 100%;
+}
+
+.u039-tabs {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--ux-surface-2);
+  box-shadow: 0 0 0 1px var(--ux-line);
+}
+
+.u039-pill {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  bottom: 5px;
+  width: var(--w, 80px);
+  border-radius: 999px;
+  background: var(--ux-accent);
+  transform: translateX(var(--x, 5px));
+  box-shadow: 0 8px 16px -10px var(--ux-shadow-strong);
+  transition: transform 0.5s var(--ux-spring), width 0.5s var(--ux-spring);
+  pointer-events: none;
+}
+
+.u039-tab {
+  position: relative;
+  z-index: 1;
+  flex: 1 0 auto;
+  min-height: 44px;
+  border: 0;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: none;
+  font-size: 0.92rem;
+  font-weight: 680;
+  color: var(--ux-ink-2);
+  white-space: nowrap;
+  transition: color 0.35s var(--ux-ease);
+}
+
+.u039-tab:hover {
+  color: var(--ux-ink);
+}
+
+.u039-tab[aria-selected="true"] {
+  color: var(--ux-accent-ink);
+}
+
+.u039-tab:focus-visible {
+  outline: 2px solid var(--ux-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 639px) {
+  .u039 {
+    width: 100%;
+  }
+
+  .u039-tabs {
+    width: 100%;
+  }
+
+  .u039-tab {
+    flex: 1 1 0;
+    padding: 0 8px;
+    font-size: 0.85rem;
+  }
+}
+
+/* ============================================================================
+   Lucian UX/UI Prompt #435 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#435
+   Stacking toast notifications (fixed bottom-right dock)
+   ============================================================================ */
+.u435 {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 100;
+  width: min(384px, calc(100vw - 24px));
+  pointer-events: none;
+}
+
+.u435-rg {
+  position: relative;
+  width: 100%;
+  height: 0;
+  pointer-events: auto;
+}
+
+.u435-t {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 8px 0 14px;
+  border-radius: 16px;
+  background: var(--ux-surface);
+  box-shadow:
+    0 0 0 1px var(--ux-line-2),
+    0 14px 30px -14px var(--ux-shadow-strong),
+    0 2px 6px -2px var(--ux-shadow);
+  transform-origin: 50% 100%;
+  transform: translate3d(var(--x, 0px), var(--y, 0px), 0) scale(var(--s, 1));
+  opacity: var(--o, 1);
+  transition: transform 0.62s cubic-bezier(0.3, 1.42, 0.52, 1), opacity 0.3s var(--ux-ease);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.u435-t.is-drag {
+  transition: opacity 0.3s var(--ux-ease);
+  cursor: grabbing;
+}
+
+.u435-t > * {
+  transition: opacity 0.25s var(--ux-ease);
+}
+
+.u435-t.is-back > * {
+  opacity: 0;
+}
+
+.u435-ic {
+  position: relative;
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+.u435-ic > span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.25s var(--ux-ease), transform 0.45s cubic-bezier(0.34, 1.6, 0.5, 1);
+}
+
+.u435-ic .ok {
+  background: var(--ux-mint);
+  color: var(--ux-accent-ink);
+}
+
+.u435-ic .bk {
+  background: var(--ux-surface-3);
+  color: var(--ux-ink-2);
+  opacity: 0;
+  transform: scale(0.4) rotate(-90deg);
+}
+
+.u435-ic svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.u435-ic .ok path {
+  stroke-dasharray: 18;
+  stroke-dashoffset: 18;
+  animation: u435-draw 0.4s var(--ux-ease) 0.22s forwards;
+}
+
+.u435-t.is-in .u435-ic .ok {
+  animation: u435-pop 0.5s cubic-bezier(0.34, 1.7, 0.5, 1) 0.08s both;
+}
+
+@keyframes u435-draw { to { stroke-dashoffset: 0; } }
+@keyframes u435-pop { from { transform: scale(0.3); } }
+
+.u435-t.is-undo .u435-ic .ok { opacity: 0; transform: scale(0.4) rotate(90deg); }
+.u435-t.is-undo .u435-ic .bk { opacity: 1; transform: none; }
+
+.u435-tx {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+
+.u435-tx b {
+  grid-area: 1 / 1;
+  font-size: 0.86rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ux-ink);
+  transition: opacity 0.25s var(--ux-ease), transform 0.35s var(--ux-ease), filter 0.25s var(--ux-ease);
+}
+
+.u435-tx b + b {
+  opacity: 0;
+  transform: translateY(7px);
+  filter: blur(3px);
+}
+
+.u435-t.is-undo .u435-tx b:first-child { opacity: 0; transform: translateY(-7px); filter: blur(3px); }
+.u435-t.is-undo .u435-tx b + b { opacity: 1; transform: none; filter: none; }
+
+.u435-un {
+  flex: none;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ux-surface-2);
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: var(--ux-ink);
+  transition: opacity 0.2s var(--ux-ease), transform 0.3s var(--ux-ease), background-color 0.15s;
+}
+
+.u435-un:hover { background: var(--ux-surface-3); }
+.u435-t.is-undo .u435-un { opacity: 0; transform: scale(0.9); pointer-events: none; }
+
+.u435-x {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: none;
+  color: var(--ux-ink-3);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.u435-x:hover { background: var(--ux-surface-2); color: var(--ux-ink); }
+.u435-x svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+
+.u435-pb {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.u435-pb i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ux-mint);
+  opacity: 0.8;
+  transform-origin: 0 50%;
+  animation: u435-pb linear forwards;
+}
+
+.u435-t.is-undo .u435-pb i { background: var(--ux-ink-3); }
+
+@keyframes u435-pb {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+.u435-rg.is-paused .u435-pb i { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .u435-pb { display: none; } }
+
+/* ============================================================================
+   Lucian UX/UI Prompt #092 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#092
+   Empty search that loosens filters
+   ============================================================================ */
+.u092-card {
+  position: relative;
+  max-width: 460px;
+  width: 100%;
+  margin: 24px auto;
+  padding: 28px 24px 24px;
+  border-radius: 24px;
+  background: var(--ux-surface);
+  box-shadow: 0 0 0 1px var(--ux-line), 0 24px 48px -32px var(--ux-shadow-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.u092-art {
+  width: 150px;
+  height: 92px;
+}
+
+.u092-art svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.u092-shelf {
+  stroke: var(--ux-line-2);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 2 9;
+}
+
+.u092-lens {
+  animation: u092-scan 3.6s ease-in-out infinite;
+}
+
+@keyframes u092-scan {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  25% { transform: translate(46px, 10px) rotate(8deg); }
+  50% { transform: translate(78px, -4px) rotate(-4deg); }
+  75% { transform: translate(30px, -8px) rotate(-10deg); }
+}
+
+.u092-lens circle {
+  fill: color-mix(in srgb, var(--ux-accent) 14%, transparent);
+  stroke: var(--ux-ink);
+  stroke-width: 5;
+}
+
+.u092-lens path {
+  stroke: var(--ux-ink);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.u092-lens .gl {
+  fill: none;
+  stroke: #FFFFFF;
+  stroke-opacity: 0.7;
+  stroke-width: 3;
+}
+
+.u092-nt {
+  margin: 12px 0 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ux-ink);
+}
+
+.u092-ns {
+  margin: 6px 0 0;
+  font-size: 0.92rem;
+  color: var(--ux-ink-2);
+  max-width: 38ch;
+}
+
+.u092-sgs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 16px;
+}
+
+.u092-sg {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 6px 14px 6px 10px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--ux-surface-2);
+  font-size: 0.9rem;
+  font-weight: 680;
+  color: var(--ux-ink);
+  text-align: left;
+  animation: u092-up 0.45s var(--ux-spring) backwards;
+  animation-delay: calc(var(--i, 0) * 80ms + 0.08s);
+  transition: background-color 0.2s, transform 0.3s var(--ux-spring);
+}
+
+.u092-sg:hover {
+  background: var(--ux-surface-3);
+}
+
+.u092-sg:active {
+  transform: scale(0.97);
+}
+
+.u092-sg s {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  background: var(--ux-surface);
+  box-shadow: inset 0 0 0 1px var(--ux-line-2);
+  text-decoration: line-through;
+  text-decoration-color: var(--ux-danger);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ux-ink);
+}
+
+.u092-sg span {
+  flex: 1;
+}
+
+.u092-sg b {
+  color: var(--ux-accent);
+}
+
+.u092-sg svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s var(--ux-spring);
+}
+
+.u092-sg:hover svg {
+  transform: translateX(3px);
+}
+
+.u092-pop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.u092-pop-btn {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--ux-line-2);
+  border-radius: 999px;
+  background: var(--ux-surface-2);
+  color: var(--ux-ink);
+  font-size: 0.88rem;
+  font-weight: 650;
+  transition: background-color 0.2s, transform 0.3s var(--ux-spring);
+}
+
+.u092-pop-btn:hover {
+  background: var(--ux-surface-3);
+}
+
+.u092-pop-btn:active {
+  transform: scale(0.96);
+}
+
+.u092-actions {
+  margin-top: 16px;
+}
+
+@keyframes u092-up {
+  from { opacity: 0; transform: translateY(14px) scale(0.95); }
+}
+
+/* ============================================================================
+   Lucian UX/UI Prompt #090 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#090
+   Error widget that plugs back in
+   ============================================================================ */
+.u090 {
+  position: relative;
+  max-width: 440px;
+  width: 100%;
+  margin: 24px auto;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: 26px;
+  background: var(--ux-surface);
+  box-shadow: 0 0 0 1px var(--ux-line), 0 28px 56px -34px var(--ux-shadow-strong);
+  overflow: hidden;
+}
+
+.u090-h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+}
+
+.u090-h i {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--ux-surface-2);
+  color: var(--ux-ink-2);
+  flex: none;
+}
+
+.u090-h i svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.u090-h b {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.u090-pill {
+  margin-left: auto;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: color-mix(in srgb, var(--c) 15%, transparent);
+  color: var(--c);
+  font-size: 0.78rem;
+  font-weight: 750;
+  white-space: nowrap;
+  transition: color 0.35s, background-color 0.35s;
+}
+
+.u090-pill::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.u090-err {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 16px 4px 14px;
+}
+
+.u090-plug {
+  width: 220px;
+  max-width: 100%;
+  height: 70px;
+  overflow: visible;
+}
+
+.u090-cord { fill: none; stroke: var(--ux-ink-3); stroke-width: 4; stroke-linecap: round; }
+.u090-pr { stroke: var(--ux-ink-2); stroke-width: 4.5; stroke-linecap: round; }
+.u090-bd { fill: var(--ux-ink); }
+.u090-hole { stroke: var(--ux-surface); stroke-width: 3; stroke-linecap: round; }
+.u090-led { fill: var(--ux-danger); transition: fill 0.3s; }
+.u090-L, .u090-R { transition: transform 0.55s var(--ux-spring); }
+.u090-L { transform: translateX(-10px); }
+.u090-R { transform: translateX(8px); }
+
+.u090[data-s="try"] .u090-L {
+  transform: translateX(9px);
+  animation: u090-jig 0.28s 0.5s ease-in-out infinite;
+}
+
+.u090[data-s="try"] .u090-R { transform: translateX(-2px); }
+.u090[data-s="try"] .u090-led { fill: var(--ux-warn); animation: u090-blink 0.5s steps(1) infinite; }
+
+@keyframes u090-jig { 50% { transform: translateX(6px); } }
+@keyframes u090-blink { 50% { fill: var(--ux-surface-3); } }
+
+.u090-t {
+  margin: 14px 0 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.u090-s {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ux-ink-2);
+}
+
+.u090-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  margin-top: 10px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ux-ink-2);
+}
+
+.u090-more:hover {
+  color: var(--ux-ink);
+  background: var(--ux-surface-2);
+}
+
+.u090-more svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s var(--ux-ease);
+}
+
+.u090-more[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.u090-det {
+  display: grid;
+  grid-template-rows: 0fr;
+  width: 100%;
+  transition: grid-template-rows 0.35s var(--ux-ease);
+}
+
+.u090-more[aria-expanded="true"] + .u090-det {
+  grid-template-rows: 1fr;
+}
+
+.u090-det > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.u090-det code {
+  display: block;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--ux-surface-2);
+  text-align: left;
+  font: 600 0.78rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--ux-ink-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.u090-go {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--ux-accent);
+  color: var(--ux-accent-ink);
+  font-size: 0.95rem;
+  font-weight: 750;
+  transition: transform 0.3s var(--ux-spring), opacity 0.3s;
+}
+
+.u090-go:active {
+  transform: scale(0.97);
+}
+
+.u090-go[aria-disabled="true"] {
+  opacity: 0.65;
+}
+
+.u090-ring {
+  width: 20px;
+  height: 20px;
+  transform: rotate(-90deg);
+}
+
+.u090-ring circle {
+  fill: none;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.u090-ring circle:first-child {
+  stroke: color-mix(in srgb, var(--ux-accent-ink) 28%, transparent);
+}
+
+.u090-ring circle + circle {
+  stroke: var(--ux-accent-ink);
+  stroke-dasharray: 28 72;
+}
+
+.u090[data-s="try"] .u090-ring {
+  animation: u090-spin 0.8s linear infinite;
+}
+
+@keyframes u090-spin {
+  to { transform: rotate(270deg); }
+}
